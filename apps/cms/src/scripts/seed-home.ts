@@ -361,34 +361,29 @@ function buildHomeLayoutUa(formId: string, media: MarketingMedia) {
       blockName: 'why-us',
       eyebrow: 'Переваги',
       title: 'Чому клієнти обирають',
-      titleAccent: 'AS Autosearch',
+      titleAccent: 'Autosearch',
       intro:
-        'Купівля авто з-за кордону лякає невизначеністю ціни, стану й термінів. Ми будуємо процес так, щоб ви розуміли кожен етап і фінальну суму.',
+        'Перед покупкою з’ясовуємо реальний стан авто: за базами даних і, для машин з Кореї, на місці.',
       items: [
-        {
-          iconKey: 'contract' as const,
-          title: 'Фіксуємо вартість у договорі',
-          body: 'Після прорахунку погоджуємо умови й фіксуємо кошторис — без «сюрпризів» у процесі.',
-        },
         {
           iconKey: 'search' as const,
           title: 'Чесна перевірка до покупки',
-          body: 'Разова перевірка й діагностика допомагають відсіяти ризикові варіанти ще до угоди.',
-        },
-        {
-          iconKey: 'globe' as const,
-          title: 'Три ринки імпорту',
-          body: 'США, Європа та Корея — підбираємо під бюджет, комплектацію й терміни.',
-        },
-        {
-          iconKey: 'route' as const,
-          title: 'Зрозумілий шлях під ключ',
-          body: 'Від бюджету до реєстрації МВС пояснюємо, що відбувається з авто на кожному кроці.',
+          body: 'Максимальна перевірка автомобіля за усіма базами даних — ще до того, як ви ухвалюєте рішення.',
         },
         {
           iconKey: 'shield' as const,
-          title: 'Доставка по Україні',
-          body: 'Офіс у Хмельницькому, супровід клієнтів з різних міст і передача авто на місці.',
+          title: 'Пробіг, ДТП і страхові випадки',
+          body: 'Перевіряємо пробіг, кількість ДТП та страхові випадки.',
+        },
+        {
+          iconKey: 'contract' as const,
+          title: 'Сервісна історія та власники',
+          body: 'Дивимось сервісну історію і кількість власників.',
+        },
+        {
+          iconKey: 'globe' as const,
+          title: 'Експерт у Кореї',
+          body: 'Для авто з Кореї — виїзд експерта до авто та фото-відео звіт.',
         },
       ],
     },
@@ -720,34 +715,29 @@ function buildHomeLayoutEn(
       blockName: 'why-us',
       eyebrow: 'Advantages',
       title: 'Why clients choose',
-      titleAccent: 'AS Autosearch',
+      titleAccent: 'Autosearch',
       intro:
-        'Buying a car abroad is stressful when price, condition and timelines are unclear. We build a process where you understand every stage and the final amount.',
+        'Before you buy we establish the car’s real condition — across databases and, for cars from Korea, on site.',
       items: [
         {
-          iconKey: 'contract' as const,
-          title: 'Price fixed in the contract',
-          body: 'After the estimate we agree terms and lock the budget — no mid-process surprises.',
-        },
-        {
           iconKey: 'search' as const,
-          title: 'Honest pre-purchase checks',
-          body: 'One-time inspection and diagnostics help filter risky cars before you buy.',
-        },
-        {
-          iconKey: 'globe' as const,
-          title: 'Three import markets',
-          body: 'USA, Europe and Korea — matched to budget, trim and timing.',
-        },
-        {
-          iconKey: 'route' as const,
-          title: 'Clear turnkey path',
-          body: 'From budget to MVS registration we explain what happens to the car at each step.',
+          title: 'Honest check before you buy',
+          body: 'A full check of the car across every available database — before you decide.',
         },
         {
           iconKey: 'shield' as const,
-          title: 'Delivery across Ukraine',
-          body: 'Office in Khmelnytskyi, clients nationwide, handover in the agreed city.',
+          title: 'Mileage, accidents and insurance',
+          body: 'We verify mileage, the number of accidents and insurance claims.',
+        },
+        {
+          iconKey: 'contract' as const,
+          title: 'Service history and owners',
+          body: 'We look at the service history and how many owners the car has had.',
+        },
+        {
+          iconKey: 'globe' as const,
+          title: 'Expert visit in Korea',
+          body: 'For cars from Korea, an expert visits the car and prepares a photo and video report.',
         },
       ],
     },
