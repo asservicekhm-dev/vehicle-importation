@@ -469,10 +469,10 @@ function buildHomeLayoutUa(formId: string, media: MarketingMedia) {
       items: [
         { title: 'Реальний пробіг', detail: 'Звіряємо показання з історією та документами.' },
         { title: 'Історія ДТП', detail: 'Шукаємо сліди аварій і кузовних ремонтів.' },
-        { title: 'ЛКП і кузов', detail: 'Товщиномір, геометрія, сліди фарбування.' },
         {
-          title: 'Ходова частина',
-          detail: 'Підвіска, гальма, люфти — те, що відчуваєте в дорозі.',
+          title: 'Перевірка сервісної історії',
+          detail:
+            'За VIN-кодом перевіряємо історію обслуговування у офіційного дилера: види робіт, своєчасність обслуговування та відзивні кампанії.',
         },
         { title: 'Документи', detail: 'Власність, обмеження, відповідність VIN.' },
       ],
@@ -830,10 +830,10 @@ function buildHomeLayoutEn(
           detail: 'We cross-check the odometer with history and documents.',
         },
         { title: 'Crash history', detail: 'We look for accident and body-repair traces.' },
-        { title: 'Paint and body', detail: 'Thickness gauge, geometry, repaint signs.' },
         {
-          title: 'Chassis',
-          detail: 'Suspension, brakes, play — what you feel on the road.',
+          title: 'Service history check',
+          detail:
+            'By VIN we check the official dealer service history: work performed, service timing, and recall campaigns.',
         },
         { title: 'Documents', detail: 'Ownership, restrictions, VIN match.' },
       ],
