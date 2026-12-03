@@ -6,7 +6,7 @@ initialized_at: "2026-11-16T17:21:28.978Z"
 seoagent_version: 1.142.0
 skill_version: 1.142.0
 install_id: e556f780-bd8c-432c-8702-4931f3032c30
-skill_hash: 5c76ebc43e1244a9956f78abcaf386c3cabada8703fe36fc399e86a93c0ad676
+skill_hash: 6e09ba1c8fa77c8f1ecd8c505206ab29280124fb223e14c76fdef072fe3b523a
 live_url: "https://autosearch.km.ua"
 ---
 # SEOAgent Project — autosearch.km.ua

@@ -345,9 +345,9 @@ function buildHomeLayoutUa(formId: string, media: MarketingMedia) {
       blockName: 'about',
       eyebrow: 'Про нас',
       title: 'Автопідбір під ваш запит з',
-      titleAccent: 'AS Autosearch',
+      titleAccent: 'Autosearch',
       description:
-        'AS Autosearch допомагає знайти й привезти авто зі США, Європи та Кореї — з перевіркою, прозорим кошторисом і супроводом до реєстрації в сервісному центрі МВС.\nПрацюємо в Хмельницькому та виїжджаємо в інші міста: разова перевірка, підбір під ключ, експерт на день і діагностика.',
+        'AS Autosearch допомагає знайти й привезти авто зі США, Європи та Кореї — з перевіркою, прозорим кошторисом і супроводом до реєстрації в сервісному центрі МВС.',
       cta: customLink('Дізнатись більше', '#services'),
       stats: [
         { value: '5+', label: 'років\nдосвіду', image: media.about1 },
@@ -703,9 +703,9 @@ function buildHomeLayoutEn(
       blockName: 'about',
       eyebrow: 'About',
       title: 'Car search tailored to you with',
-      titleAccent: 'AS Autosearch',
+      titleAccent: 'Autosearch',
       description:
-        'AS Autosearch helps find and import cars from the USA, Europe and Korea — with inspection, a clear estimate, and support through MVS registration.\nBased in Khmelnytskyi with travel to other cities: one-off inspection, turnkey search, expert for a day, and diagnostics.',
+        'AS Autosearch helps find and import cars from the USA, Europe and Korea — with inspection, a clear estimate, and support through MVS registration.',
       cta: customLink('Learn more', '#services'),
       stats: [
         { value: '5+', label: 'years of\nexperience', image: media.about1 },
