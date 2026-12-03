@@ -15,6 +15,7 @@ export type PriceCardRow = {
 
 type Props = {
   title: string;
+  term?: string | null;
   basisLabel?: string | null;
   rows?: PriceCardRow[] | null;
   addons?: PriceCardRow[] | null;
@@ -27,7 +28,7 @@ type Props = {
 };
 
 function formatRow(row: PriceCardRow, fromPrefix: string, locale: Locale) {
-  if (row.amount == null || !row.currency || !row.label) return null;
+  if (row.amount == null || !row.currency) return null;
   return formatPriceAmount({
     amount: row.amount,
     currency: row.currency,
@@ -39,6 +40,7 @@ function formatRow(row: PriceCardRow, fromPrefix: string, locale: Locale) {
 
 export function PriceCard({
   title,
+  term,
   basisLabel,
   rows,
   addons,
@@ -49,43 +51,54 @@ export function PriceCard({
   featured = false,
   index = 0,
 }: Props) {
-  const tiers = rows?.filter((row) => row?.label && row.amount != null && row.currency) ?? [];
+  const tiers = rows?.filter((row) => row?.amount != null && row.currency) ?? [];
   const addonRows = addons?.filter((row) => row?.label && row.amount != null && row.currency) ?? [];
   const footnotes = notes?.filter((note) => note?.text?.trim()) ?? [];
+  const isFlat = tiers.length === 1;
+  const flatAmount = isFlat ? formatRow(tiers[0]!, fromPrefix, locale) : null;
+  const termText = term?.trim() ?? '';
 
   if (!title || !tiers.length) return null;
+  if (isFlat && !flatAmount) return null;
 
   return (
     <article
-      className={clsx(styles.card, featured && styles.featured)}
+      className={clsx(styles.card, featured && styles.featured, isFlat && styles.flat)}
       data-animate='price-card'
       data-animate-index={index}
       data-featured={featured ? 'true' : undefined}
     >
       <header className={styles.header}>
         <h3 className={styles.title}>{title}</h3>
-        {basisLabel ? <p className={styles.basis}>{basisLabel}</p> : null}
+        {!isFlat && basisLabel ? <p className={styles.basis}>{basisLabel}</p> : null}
       </header>
 
-      <ul className={styles.tiers}>
-        {tiers.map((row, tierIndex) => {
-          const amount = formatRow(row, fromPrefix, locale);
-          if (!amount) return null;
-          return (
-            <li
-              key={row.id ?? `${row.label}-${tierIndex}`}
-              className={styles.tier}
-              data-animate='price-tier'
-              data-animate-index={tierIndex}
-            >
-              <p className={styles.tierLabel}>{row.label}</p>
-              <p className={styles.tierAmount}>{amount}</p>
-            </li>
-          );
-        })}
-      </ul>
+      {isFlat ? (
+        <div className={styles.flatBody}>
+          <p className={styles.flatAmount}>{flatAmount}</p>
+          {termText ? <p className={styles.term}>{termText}</p> : null}
+        </div>
+      ) : (
+        <ul className={styles.tiers}>
+          {tiers.map((row, tierIndex) => {
+            const amount = formatRow(row, fromPrefix, locale);
+            if (!amount || !row.label) return null;
+            return (
+              <li
+                key={row.id ?? `${row.label}-${tierIndex}`}
+                className={styles.tier}
+                data-animate='price-tier'
+                data-animate-index={tierIndex}
+              >
+                <p className={styles.tierLabel}>{row.label}</p>
+                <p className={styles.tierAmount}>{amount}</p>
+              </li>
+            );
+          })}
+        </ul>
+      )}
 
-      {addonRows.length ? (
+      {!isFlat && addonRows.length ? (
         <div className={styles.addons}>
           <p className={styles.addonsHeading}>{addonsHeading}</p>
           <ul className={styles.addonList}>
@@ -103,7 +116,7 @@ export function PriceCard({
         </div>
       ) : null}
 
-      {footnotes.length ? (
+      {!isFlat && footnotes.length ? (
         <ul className={styles.notes}>
           {footnotes.map((note, noteIndex) => (
             <li key={note?.id ?? noteIndex}>

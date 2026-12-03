@@ -13,12 +13,6 @@ import styles from './PriceListSection.module.scss';
 
 type Props = PriceListBlockFields;
 
-function isFeaturedGroup(title: string | null | undefined, index: number, total: number) {
-  const normalized = title?.toLowerCase() ?? '';
-  if (/під\s*ключ|turnkey|ключ/.test(normalized)) return true;
-  return total === 2 && index === 1;
-}
-
 export function PriceListSection({
   id,
   blockName,
@@ -38,6 +32,7 @@ export function PriceListSection({
 
   const addonsLabel = addonsHeading?.trim() || (locale === 'ua' ? 'Додатково' : 'Add-ons');
   const fromLabel = fromPrefix?.trim() || (locale === 'ua' ? 'від' : 'From');
+  const sectionNote = priceList?.note?.trim() ?? '';
   const sectionId = (blockName || id || 'prices').toString();
 
   return (
@@ -50,6 +45,7 @@ export function PriceListSection({
               <PriceCard
                 key={group.id ?? index}
                 title={group.title!}
+                term={group.term}
                 basisLabel={group.basisLabel}
                 rows={group.rows}
                 addons={group.addons}
@@ -57,11 +53,11 @@ export function PriceListSection({
                 addonsHeading={addonsLabel}
                 fromPrefix={fromLabel}
                 locale={locale}
-                featured={isFeaturedGroup(group.title, index, groups.length)}
                 index={index}
               />
             ))}
           </div>
+          {sectionNote ? <p className={styles.note}>{sectionNote}</p> : null}
         </AnimatedContent>
       </Container>
     </section>

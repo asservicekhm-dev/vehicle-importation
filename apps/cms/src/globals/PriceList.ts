@@ -55,6 +55,15 @@ export const PriceList: GlobalConfig = {
       label: 'Section title',
     },
     {
+      name: 'note',
+      type: 'textarea',
+      localized: true,
+      label: 'Section note',
+      admin: {
+        description: 'Closing sentence under the price cards (e.g. expert quote disclaimer).',
+      },
+    },
+    {
       name: 'groups',
       type: 'array',
       label: 'Price sheets',
@@ -71,12 +80,21 @@ export const PriceList: GlobalConfig = {
           label: 'Sheet title',
         },
         {
+          name: 'term',
+          type: 'text',
+          localized: true,
+          label: 'Term / timeline',
+          admin: {
+            description: 'e.g. “Термін від 1,5 до 2,5 місяців” / “Term: 1.5 to 2.5 months”.',
+          },
+        },
+        {
           name: 'basisLabel',
           type: 'text',
           localized: true,
           label: 'Basis label',
           admin: {
-            description: 'e.g. Vehicle price / Vehicle budget',
+            description: 'e.g. Vehicle price / Vehicle budget. Unused for single-price regional cards.',
           },
         },
         {

@@ -261,41 +261,27 @@ async function main(): Promise<void> {
 
   await updateGlobalLocale(payload, 'price-list', 'ua', {
     title: 'Ціни',
+    note: 'В залежності від бюджету та авто наш експерт прорахує та запропонує Вам найвигідніший варіант пригону.',
     groups: [
       {
-        title: 'Разова перевірка авто',
-        basisLabel: 'Ціна авто',
-        rows: [
-          { label: 'До $10 000', amount: 1500, currency: 'uah', from: false },
-          { label: 'До $20 000', amount: 2000, currency: 'uah', from: false },
-          { label: 'Понад $20 000', amount: 3000, currency: 'uah', from: false },
-          { label: 'Понад $40 000', amount: 100, currency: 'usd', from: false },
-        ],
-        addons: [
-          { label: 'Огляд на СТО', amount: 700, currency: 'uah', from: false },
-          { label: 'Перевірка історії обслуговування', amount: 700, currency: 'uah', from: false },
-          { label: 'Комплексна перевірка авто', amount: 100, currency: 'usd', from: true },
-          { label: 'Експерт на день', amount: 100, currency: 'usd', from: true },
-        ],
-        notes: [
-          {
-            text: 'Комплексна перевірка включає стандартну перевірку, повну діагностику на СТО та перевірку авто по дилерських базах на ремонти, серйозні ДТП і кузовні роботи.',
-          },
-          {
-            text: 'Експерт на день: витрати на пальне додатково для поїздок за межі Хмельницького.',
-          },
-        ],
+        title: 'Підбір та пригон авто із США',
+        term: 'Термін від 1,5 до 2,5 місяців',
+        rows: [{ label: 'США', amount: 500, currency: 'usd', from: false }],
+        addons: [],
+        notes: [],
       },
       {
-        title: 'Підбір авто під ключ',
-        basisLabel: 'Бюджет авто',
-        rows: [
-          { label: 'До $10 000', amount: 400, currency: 'usd', from: false },
-          { label: 'До $15 000', amount: 500, currency: 'usd', from: false },
-          { label: 'До $20 000', amount: 600, currency: 'usd', from: false },
-          { label: 'До $30 000', amount: 700, currency: 'usd', from: false },
-        ],
-        addons: [{ label: 'Виїзд в інше місто', amount: 2000, currency: 'uah', from: true }],
+        title: 'Підбір та пригон авто із Кореї',
+        term: 'Термін від 3 до 4 місяців',
+        rows: [{ label: 'Корея', amount: 700, currency: 'usd', from: false }],
+        addons: [],
+        notes: [],
+      },
+      {
+        title: 'Підбір та пригон авто з Європи',
+        term: 'Термін від 2 тижнів до 1 місяця',
+        rows: [{ label: 'Європа', amount: 500, currency: 'usd', from: false }],
+        addons: [],
         notes: [],
       },
     ],
@@ -304,82 +290,33 @@ async function main(): Promise<void> {
   const priceListUa = await payload.findGlobal({ slug: 'price-list', locale: 'ua', depth: 0 });
   const groupIds = priceListUa.groups?.map((g) => g.id) ?? [];
   const rowIds = (gi: number) => priceListUa.groups?.[gi]?.rows?.map((r) => r.id) ?? [];
-  const addonIds = (gi: number) => priceListUa.groups?.[gi]?.addons?.map((a) => a.id) ?? [];
-  const noteIds = (gi: number) => priceListUa.groups?.[gi]?.notes?.map((n) => n.id) ?? [];
 
   await updateGlobalLocale(payload, 'price-list', 'en', {
     title: 'Prices',
+    note: 'Depending on your budget and the car, our expert will calculate and offer you the best import option.',
     groups: [
       {
         id: groupIds[0],
-        title: 'One-time vehicle inspection',
-        basisLabel: 'Vehicle price',
-        rows: [
-          { id: rowIds(0)[0], label: 'Up to $10,000', amount: 1500, currency: 'uah', from: false },
-          { id: rowIds(0)[1], label: 'Up to $20,000', amount: 2000, currency: 'uah', from: false },
-          { id: rowIds(0)[2], label: 'Over $20,000', amount: 3000, currency: 'uah', from: false },
-          { id: rowIds(0)[3], label: 'Over $40,000', amount: 100, currency: 'usd', from: false },
-        ],
-        addons: [
-          {
-            id: addonIds(0)[0],
-            label: 'Inspection at a service station',
-            amount: 700,
-            currency: 'uah',
-            from: false,
-          },
-          {
-            id: addonIds(0)[1],
-            label: 'Service history check',
-            amount: 700,
-            currency: 'uah',
-            from: false,
-          },
-          {
-            id: addonIds(0)[2],
-            label: 'Comprehensive vehicle inspection',
-            amount: 100,
-            currency: 'usd',
-            from: true,
-          },
-          {
-            id: addonIds(0)[3],
-            label: 'Expert for a day',
-            amount: 100,
-            currency: 'usd',
-            from: true,
-          },
-        ],
-        notes: [
-          {
-            id: noteIds(0)[0],
-            text: 'Comprehensive vehicle inspection includes a standard vehicle inspection, full diagnostics at a service station, and checking the vehicle against dealer databases for repairs, major accidents, and body repairs.',
-          },
-          {
-            id: noteIds(0)[1],
-            text: 'Expert for a day: fuel costs are additional for trips outside Khmelnytskyi.',
-          },
-        ],
+        title: 'Car search and import from the USA',
+        term: 'Term: 1.5 to 2.5 months',
+        rows: [{ id: rowIds(0)[0], label: 'USA', amount: 500, currency: 'usd', from: false }],
+        addons: [],
+        notes: [],
       },
       {
         id: groupIds[1],
-        title: 'Turnkey car search',
-        basisLabel: 'Vehicle budget',
-        rows: [
-          { id: rowIds(1)[0], label: 'Up to $10,000', amount: 400, currency: 'usd', from: false },
-          { id: rowIds(1)[1], label: 'Up to $15,000', amount: 500, currency: 'usd', from: false },
-          { id: rowIds(1)[2], label: 'Up to $20,000', amount: 600, currency: 'usd', from: false },
-          { id: rowIds(1)[3], label: 'Up to $30,000', amount: 700, currency: 'usd', from: false },
-        ],
-        addons: [
-          {
-            id: addonIds(1)[0],
-            label: 'Travel to another city',
-            amount: 2000,
-            currency: 'uah',
-            from: true,
-          },
-        ],
+        title: 'Car search and import from Korea',
+        term: 'Term: 3 to 4 months',
+        rows: [{ id: rowIds(1)[0], label: 'Korea', amount: 700, currency: 'usd', from: false }],
+        addons: [],
+        notes: [],
+      },
+      {
+        id: groupIds[2],
+        title: 'Car search and import from Europe',
+        term: 'Term: 2 weeks to 1 month',
+        rows: [{ id: rowIds(2)[0], label: 'Europe', amount: 500, currency: 'usd', from: false }],
+        addons: [],
         notes: [],
       },
     ],

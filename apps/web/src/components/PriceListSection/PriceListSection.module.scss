@@ -19,8 +19,20 @@
   align-items: stretch;
   gap: var(--space-6);
 
-  @include laptop {
+  @include tablet {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include laptop {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: var(--space-8);
   }
+}
+
+.note {
+  margin: var(--space-8) 0 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-md);
+  line-height: var(--leading-body);
+  max-width: 48rem;
 }

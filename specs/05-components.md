@@ -67,7 +67,7 @@ Paths relative to `apps/web/src/`. Tokens: “Legacy” = dark/orange Wayon; “
 | `directions-block` | Directions | **Adapt** | Five services: featured turnkey panel + four scope rows (inspection, expert-for-a-day, diagnostics, travel) |
 | `inspection-checklist-block` | InspectionChecklist | **Add** | Contents of pre-purchase inspection (mileage, crash, paint, chassis, documents) |
 | `turnkey-route-block` | TurnkeyRoute | **Add** | Signature sequence: Budget → Search → Check → Buy → Shipping → Customs → MVS registration → Handover; origin-aware mid steps |
-| `price-list` (global-driven section) | PriceList | **Add** | Two sheets from the `price-list` global; not a duplicated block |
+| `price-list` (global-driven section) | PriceList | **Add** | Three regional sheets from the `price-list` global; not a duplicated block |
 | `testimonials-block` | Testimonials | **Keep** | Customer stories |
 | `why-choose-us-block` | WhyChooseUs | **Add** | Why clients choose AS Autosearch |
 | `comparison-block` | Comparison | **Add** | Without turnkey partner vs with AS Autosearch |

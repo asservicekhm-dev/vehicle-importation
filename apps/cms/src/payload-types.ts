@@ -2361,11 +2361,19 @@ export interface SiteSetting {
 export interface PriceList {
   id: string;
   title?: string | null;
+  /**
+   * Closing sentence under the price cards (e.g. expert quote disclaimer).
+   */
+  note?: string | null;
   groups?:
     | {
         title: string;
         /**
-         * e.g. Vehicle price / Vehicle budget
+         * e.g. “Термін від 1,5 до 2,5 місяців” / “Term: 1.5 to 2.5 months”.
+         */
+        term?: string | null;
+        /**
+         * e.g. Vehicle price / Vehicle budget. Unused for single-price regional cards.
          */
         basisLabel?: string | null;
         rows?:
@@ -2549,10 +2557,12 @@ export interface SiteSettingsSelect<T extends boolean = true> {
  */
 export interface PriceListSelect<T extends boolean = true> {
   title?: T;
+  note?: T;
   groups?:
     | T
     | {
         title?: T;
+        term?: T;
         basisLabel?: T;
         rows?:
           | T

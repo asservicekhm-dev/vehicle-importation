@@ -13,13 +13,9 @@ import { Select } from '@/components/Select';
 import { Textarea } from '@/components/Textarea';
 import { useGlobals } from '@/contexts/GlobalsContext';
 import {
-  estimateInspectionTotal,
   estimateTurnkeyFee,
-  expertAddon,
   formatBudgetInput,
   formatMoney,
-  inspectionAddonOptions,
-  inspectionRangeOptions,
   parseBudgetInput,
 } from '@/lib/booking/priceEstimate';
 import { subscribeBookingServiceDeepLink } from '@/lib/booking/serviceDeepLink';
@@ -192,11 +188,8 @@ export function ServiceBookingForm({
   }, [setValue]);
 
   const service = watch('service');
-  const budget = watch('budget');
-  const budgetCurrency = watch('budgetCurrency');
+  const origin = watch('origin');
   const otherCity = watch('otherCity');
-  const priceRange = watch('priceRange');
-  const addons = watch('addons');
 
   const serviceOptions = useMemo(
     () => [
@@ -213,38 +206,10 @@ export function ServiceBookingForm({
   const brandOptions = useMemo(() => localizeOptions(carBrands, locale), [locale]);
   const cityOptions = useMemo(() => localizeOptions(deliveryCities, locale), [locale]);
 
-  const rangeOptions = useMemo(
-    () =>
-      inspectionRangeOptions(priceList).map((row) => ({
-        value: row.id || row.label,
-        label: `${row.label} — ${formatMoney(row.amount, row.currency, Boolean(row.from))}`,
-      })),
-    [priceList],
-  );
-
-  const addonOptions = useMemo(
-    () =>
-      inspectionAddonOptions(priceList).map((row) => ({
-        value: row.id || row.label,
-        label: `${row.label} — ${formatMoney(row.amount, row.currency, Boolean(row.from))}`,
-      })),
-    [priceList],
-  );
-
   const turnkeyEstimate = useMemo(() => {
     if (service !== 'turnkey') return null;
-    return estimateTurnkeyFee(priceList, parseBudgetInput(budget), budgetCurrency);
-  }, [budget, budgetCurrency, priceList, service]);
-
-  const inspectionLines = useMemo(() => {
-    if (service !== 'inspection') return [];
-    return estimateInspectionTotal(priceList, priceRange, addons);
-  }, [addons, priceList, priceRange, service]);
-
-  const expertPrice = useMemo(() => {
-    if (service !== 'expert') return null;
-    return expertAddon(priceList);
-  }, [priceList, service]);
+    return estimateTurnkeyFee(priceList, origin);
+  }, [origin, priceList, service]);
 
   const onSubmit = handleSubmit(async (data) => {
     setStatus(null);
@@ -292,42 +257,6 @@ export function ServiceBookingForm({
       }
     }
 
-    if (!compact && data.service === 'inspection') {
-      // Store human labels on the lead (Select values are row/addon ids).
-      if (data.priceRange) {
-        const rangeRow = inspectionRangeOptions(priceList).find(
-          (row) => row.id === data.priceRange || row.label === data.priceRange,
-        );
-        rows.push({
-          field: 'priceRange',
-          value: rangeRow?.label ?? data.priceRange,
-        });
-      }
-      if (data.addons.length) {
-        const addonLabels = data.addons.map((key) => {
-          const addon = inspectionAddonOptions(priceList).find(
-            (row) => row.id === key || row.label === key,
-          );
-          return addon?.label ?? key;
-        });
-        rows.push({ field: 'addons', value: addonLabels.join(', ') });
-      }
-      if (inspectionLines.length) {
-        rows.push({
-          field: 'expectedPrice',
-          value: inspectionLines
-            .map((line) => formatMoney(line.amount, line.currency, line.from))
-            .join(' + '),
-        });
-      }
-    }
-
-    if (!compact && data.service === 'expert' && expertPrice) {
-      rows.push({
-        field: 'expectedPrice',
-        value: formatMoney(expertPrice.amount, expertPrice.currency, expertPrice.from),
-      });
-    }
 
     if (typeof window !== 'undefined' && window.location.href) {
       rows.push({ field: 'source', value: window.location.href });
@@ -665,68 +594,6 @@ export function ServiceBookingForm({
             </motion.div>
           ) : null}
 
-          {service === 'inspection' ? (
-            <motion.div key='inspection' className={styles.modeFields} {...modeMotion}>
-              <Controller
-                control={control}
-                name='priceRange'
-                render={({ field }) => (
-                  <Select
-                    label={t('labelPriceRange')}
-                    options={rangeOptions}
-                    value={field.value}
-                    onChange={field.onChange}
-                    searchable={false}
-                    creatable={false}
-                    placeholder={t('placeholderPriceRange')}
-                  />
-                )}
-              />
-              <Controller
-                control={control}
-                name='addons'
-                render={({ field }) => (
-                  <Select
-                    multiple
-                    label={t('labelAddons')}
-                    options={addonOptions}
-                    value={field.value}
-                    onChange={field.onChange}
-                    searchable={false}
-                    creatable={false}
-                    placeholder={t('placeholderAddons')}
-                    removeChipLabel={(label) => t('removeChip', { label })}
-                  />
-                )}
-              />
-              <AnimatePresence initial={false}>
-                {inspectionLines.length ? (
-                  <motion.div key='inspection-price' className={styles.price} {...priceMotion}>
-                    <p className={styles.priceTitle}>{t('expectedPrice')}</p>
-                    <ul className={styles.priceLines}>
-                      {inspectionLines.map((line) => (
-                        <li key={`${line.label}-${line.amount}`} className={styles.priceLine}>
-                          <span>{line.label}</span>
-                          <span>{formatMoney(line.amount, line.currency, line.from)}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </motion.div>
-                ) : null}
-              </AnimatePresence>
-            </motion.div>
-          ) : null}
-
-          {service === 'expert' && expertPrice ? (
-            <motion.div key='expert' className={styles.modeFields} {...modeMotion}>
-              <div className={styles.price}>
-                <p className={styles.priceTitle}>{t('expectedPrice')}</p>
-                <p className={styles.priceValue}>
-                  {formatMoney(expertPrice.amount, expertPrice.currency, expertPrice.from)}
-                </p>
-              </div>
-            </motion.div>
-          ) : null}
         </AnimatePresence>
 
         <Controller

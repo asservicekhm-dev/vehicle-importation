@@ -56,7 +56,7 @@ Source: `apps/cms` (Payload 3.83.0, MongoDB, Lexical, S3/MinIO). Decisions are f
 | `contacts` | **Adapt** | `phones[]`, hours, `branches` relationship |
 | `banner` | **Adapt** | Announcement / promo |
 | `site-settings` | **Adapt** | `siteName`, default meta, `faviconLight` / `faviconDark`, `appleTouchIconLight` / `appleTouchIconDark`, analytics IDs, **`defaultTheme`**, `enableThemeToggle` |
-| `price-list` | **Add** | Company price sheets (inspection + turnkey). One global so prices edit in one place. See below. |
+| `price-list` | **Add** | Company price sheets (regional import offers). One global so prices edit in one place. See below. |
 | `top-banner` | **Adapt or Drop** | Register as strip, or omit |
 
 ### `price-list` global
@@ -66,13 +66,15 @@ One company list (not a block copied per page). Revalidate tag: `global_price_li
 | Field | Type | Notes |
 | --- | --- | --- |
 | `title` | text, localized | Section heading |
-| `groups[]` | array | Sheets (inspection, turnkey, …) |
-| `groups[].title` | text, localized | e.g. “One-time vehicle inspection” |
-| `groups[].basisLabel` | text, localized | e.g. “Vehicle price” / “Vehicle budget” |
-| `groups[].rows[]` | array | Band → price |
+| `note` | textarea, localized | Closing sentence under the cards |
+| `groups[]` | array | Sheets (USA / Korea / Europe import) |
+| `groups[].title` | text, localized | e.g. “Підбір та пригон авто із США” |
+| `groups[].term` | text, localized | Timeline under the fee |
+| `groups[].basisLabel` | text, localized | Optional; unused for single-price regional cards |
+| `groups[].rows[]` | array | One fee row per regional sheet |
 | `groups[].addons[]` | array | Optional add-on rows |
-| `groups[].notes[]` | array of localized text | Footnotes under the sheet |
-| row / addon: `label` | text, localized | Band or add-on name |
+| `groups[].notes[]` | array of localized text | Per-sheet footnotes (usually empty) |
+| row / addon: `label` | text, localized | Band or region name (hidden when a sheet has a single row) |
 | row / addon: `amount` | number | Not localized |
 | row / addon: `currency` | `uah` \| `usd` | Not localized; display “грн”/“UAH”/“$” in the component |
 | row / addon: `from` | checkbox | Prefix “від” / “From” |

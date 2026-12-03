@@ -32,9 +32,9 @@ Always-visible single select (no search): `consultation` | `turnkey` | `inspecti
 | Mode | Fields | Expected price |
 | --- | --- | --- |
 | `consultation` | name*, phone*, message≤500 | — |
-| `turnkey` | + budget (spaced digits) + currency uah/usd/eur, origin, carType, carBrand (creatable selects), otherCity + deliveryCity, message | turnkey `price-list` band from budget |
-| `inspection` | + priceRange + addons (multi) from inspection group, message | sum of selected row + addons (excludes expert-for-a-day addon) |
-| `expert` | name*, phone*, message | expert-for-a-day addon from inspection group |
+| `turnkey` | + budget (spaced digits) + currency uah/usd/eur, origin, carType, carBrand (creatable selects), otherCity + deliveryCity, message | regional `price-list` fee from selected origin |
+| `inspection` | + message | — (inspection fees no longer published on the price list) |
+| `expert` | name*, phone*, message | — (expert-for-a-day fee no longer published on the price list) |
 
 Option lists (`carTypes`, `carBrands`, `carOrigins`, `deliveryCities`) live in `@autosearch/config`. Creatable Select: filter, pick, or free-text when no match.
 

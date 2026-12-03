@@ -29,40 +29,15 @@ Maps product needs onto patterns from AS Service. Product decisions below supers
 
 ## Price list (source of truth for seeds)
 
-Heading on the source sheet: “FAS AUTO SEARCH”. Site name stays **AS Autosearch**. Bands are stored as written, including the overlapping “over $20,000” and “over $40,000” inspection rows. Editable in CMS via the `price-list` global (see [02-cms-model.md](./02-cms-model.md)).
+Regional import fees and timelines. Editable in CMS via the `price-list` global (see [02-cms-model.md](./02-cms-model.md)).
 
-### One-time vehicle inspection (by vehicle price)
+| Service | Price | Term |
+| --- | ---: | --- |
+| Car search and import from the USA | $500 | 1.5 to 2.5 months |
+| Car search and import from Korea | $700 | 3 to 4 months |
+| Car search and import from Europe | $500 | 2 weeks to 1 month |
 
-| Vehicle price | Price |
-| --- | ---: |
-| Up to $10,000 | 1,500 UAH |
-| Up to $20,000 | 2,000 UAH |
-| Over $20,000 | 3,000 UAH |
-| Over $40,000 | $100 |
-
-**Additional services**
-
-| Service | Price |
-| --- | ---: |
-| Inspection at a service station | +700 UAH |
-| Service history check | +700 UAH |
-| Comprehensive vehicle inspection | From $100 |
-| Expert for a day | From $100 |
-
-- *Comprehensive vehicle inspection* includes a standard vehicle inspection, full diagnostics at a service station, and checking the vehicle against dealer databases for repairs, major accidents, and body repairs.
-- *Expert for a day:* fuel costs are additional for trips outside Khmelnytskyi.
-- Comprehensive inspection and expert-for-a-day stay **add-ons** on this sheet. They do not become extra top-level services.
-
-### Turnkey car search (by vehicle budget)
-
-| Vehicle budget | Price |
-| --- | ---: |
-| Up to $10,000 | $400 |
-| Up to $15,000 | $500 |
-| Up to $20,000 | $600 |
-| Up to $30,000 | $700 |
-
-**Travel to another city:** from 2,000 UAH (on the turnkey sheet, where the source put it).
+Section note: depending on budget and the car, the expert calculates and offers the best import option.
 
 ## Sitemap (proposed)
 

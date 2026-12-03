@@ -104,7 +104,7 @@ Header names the section, not all five services. Service rows carry a scope fact
 | Two-colour headline accent | **Keep (AS Service)** — CMS `[[phrase]]` markers render sky accents in hero (and reusable via `renderAccentText`). |
 | Uppercase tracked eyebrow + dot (`SectionEyebrow`) | Removed. |
 | Five identical service cards | Featured turnkey + four scope rows + inspection sheet. |
-| Three pricing cards + highlighted middle | Two sheets; “from” is a field, not a badge. |
+| Three pricing cards + highlighted middle | Three equal regional sheets; “from” is a field, not a badge. |
 | Stats row / “→” on buttons | Dropped. |
 | Fade-up on every section | Only route draw is non-triggered motion. |
 
