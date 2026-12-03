@@ -602,11 +602,6 @@ function buildHomeLayoutUa(formId: string, media: MarketingMedia) {
           question: 'Чи можна перевірити лише одне авто?',
           answer: 'Так. Разова перевірка — для авто, яке ви вже обрали самі.',
         },
-        {
-          question: 'Скільки авто можна оглянути за день?',
-          answer:
-            'Експерт на день: з 9:00 до 18:00, орієнтовно 5–8 авто. За межами Хмельницького — пальне окремо.',
-        },
       ],
       contactTitle: 'Потрібна консультація?',
       contactText: 'Зателефонуйте або залиште заявку нижче — відповімо в робочий час.',
@@ -970,11 +965,6 @@ function buildHomeLayoutEn(
         {
           question: 'Can you inspect just one car?',
           answer: 'Yes. One-time inspection is for a vehicle you already chose yourself.',
-        },
-        {
-          question: 'How many cars can you check in a day?',
-          answer:
-            'Expert for a day: 9:00–18:00, about 5–8 cars. Outside Khmelnytskyi fuel is extra.',
         },
       ],
       contactTitle: 'Need a consultation?',
