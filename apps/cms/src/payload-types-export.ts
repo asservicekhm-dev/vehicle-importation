@@ -2212,7 +2212,7 @@ export interface Header {
     hash?: string | null;
   };
   /**
-   * E.g. "+380 (98) 525 52 11".
+   * E.g. "+380 (96) 790 08 79".
    */
   phone?: string | null;
   updatedAt?: string | null;

@@ -78,7 +78,7 @@ export const Header: GlobalConfig = {
       type: 'text',
       required: false,
       admin: {
-        description: 'E.g. "+380 (98) 525 52 11".',
+        description: 'E.g. "+380 (96) 790 08 79".',
       },
     },
   ],

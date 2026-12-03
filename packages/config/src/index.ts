@@ -29,7 +29,7 @@ export const isThemePreference = (value: unknown): value is ThemePreference =>
   typeof value === 'string' && (themePreferences as readonly string[]).includes(value);
 
 /** Default public contacts — CMS Contacts/Header override; UI falls back here when unset. */
-export const defaultPhoneDisplay = '+380 (98) 525 52 11';
+export const defaultPhoneDisplay = '+380 (96) 790 08 79';
 
 export const defaultPhoneTelHref = `tel:${defaultPhoneDisplay.replace(/[^\d+]/g, '')}`;
 
