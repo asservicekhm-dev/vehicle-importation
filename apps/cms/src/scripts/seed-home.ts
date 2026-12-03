@@ -353,7 +353,7 @@ function buildHomeLayoutUa(formId: string, media: MarketingMedia) {
         { value: '5+', label: 'років\nдосвіду', image: media.about1 },
         { value: '3', label: 'ринки\nімпорту' },
         { value: '8', label: 'етапів\nпід ключ', image: media.about3 },
-        { value: '20+', label: 'експертів\nз вами' },
+        { value: '100+', label: 'пригнаних\nавто' },
       ],
     },
     {
@@ -711,7 +711,7 @@ function buildHomeLayoutEn(
         { value: '5+', label: 'years of\nexperience', image: media.about1 },
         { value: '3', label: 'import\nmarkets' },
         { value: '8', label: 'turnkey\nsteps', image: media.about3 },
-        { value: '20+', label: 'experts\nwith you' },
+        { value: '100+', label: 'imported\ncars' },
       ],
     },
     {
