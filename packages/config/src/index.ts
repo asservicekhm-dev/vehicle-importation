@@ -57,10 +57,13 @@ export {
   carOrigins,
   carTypes,
   deliveryCities,
+  importBookingServiceModes,
   isBookingServiceMode,
+  isImportBookingServiceMode,
   localizeOptions,
   optionLabel,
   type BookingServiceMode,
   type BudgetCurrency,
+  type ImportBookingServiceMode,
   type LocalizedOption,
 } from './booking';

@@ -23,6 +23,10 @@ const LEAD_COUNT = 30;
 const STATUSES = ['new', 'in-progress', 'won', 'lost'] as const;
 const LEAD_TYPES = [
   'consultation',
+  'usa',
+  'korea',
+  'europe',
+  // Legacy — included so debug seed covers historical lead types still in Admin/bot.
   'turnkey',
   'inspection',
   'expert',

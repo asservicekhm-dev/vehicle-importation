@@ -4,7 +4,6 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { AnimatePresence, motion } from 'motion/react';
 import { useLocale, useTranslations } from 'next-intl';
-import * as Checkbox from '@radix-ui/react-checkbox';
 
 import { sendForm } from '@/actions/sendForm';
 import { Button } from '@/components/Button';
@@ -12,12 +11,7 @@ import { Input } from '@/components/Input';
 import { Select } from '@/components/Select';
 import { Textarea } from '@/components/Textarea';
 import { useGlobals } from '@/contexts/GlobalsContext';
-import {
-  estimateTurnkeyFee,
-  formatBudgetInput,
-  formatMoney,
-  parseBudgetInput,
-} from '@/lib/booking/priceEstimate';
+import { estimateTurnkeyFee, formatMoney } from '@/lib/booking/priceEstimate';
 import { subscribeBookingServiceDeepLink } from '@/lib/booking/serviceDeepLink';
 import { FORM_HONEYPOT_FIELD } from '@/lib/formSpam';
 import {
@@ -31,14 +25,10 @@ import { prefersReducedMotion } from '@/lib/smoothScrollTo';
 import type { Form } from '@autosearch/cms/payload-types';
 import {
   type BookingServiceMode,
-  budgetCurrencies,
-  type BudgetCurrency,
-  budgetCurrencyLabels,
   carBrands,
-  carOrigins,
   carTypes,
-  deliveryCities,
   isBookingServiceMode,
+  isImportBookingServiceMode,
   localizeOptions,
 } from '@autosearch/config';
 
@@ -53,15 +43,8 @@ type FormValues = {
   name: string;
   phone: string;
   message: string;
-  budget: string;
-  budgetCurrency: BudgetCurrency;
-  origin: string;
   carType: string;
   carBrand: string;
-  otherCity: boolean;
-  deliveryCity: string;
-  priceRange: string;
-  addons: string[];
   /** Honeypot — must stay empty. */
   companyWebsite: string;
 };
@@ -69,17 +52,31 @@ type FormValues = {
 type Props = {
   form: Form;
   initialMode?: BookingServiceMode;
-  /** Pitch: only service + name + phone; compact service control. */
+  /** Pitch (top): required fields only + import estimate. Callback (bottom): full field set. */
   compact?: boolean;
   className?: string;
 };
 
+/** Matches `--space-4` — numeric so motion can interpolate (calc()/var() snaps). */
+const FIELDS_GAP_PX = 16;
+
+const modeTransition = { duration: 0.28, ease: [0.22, 1, 0.36, 1] as const };
+
+/**
+ * Height tween for callback (non-compact) mode fields via AnimatePresence.
+ * Negative margin cancels `.fields` flex gap while collapsed so unmount does
+ * not snap the submit button.
+ */
 const modeMotion = {
-  initial: { opacity: 0, height: 0 },
-  animate: { opacity: 1, height: 'auto' },
-  exit: { opacity: 0, height: 0 },
-  transition: { duration: 0.28, ease: [0.22, 1, 0.36, 1] as const },
+  initial: { opacity: 0, height: 0, marginTop: -FIELDS_GAP_PX },
+  animate: { opacity: 1, height: 'auto', marginTop: 0 },
+  exit: { opacity: 0, height: 0, marginTop: -FIELDS_GAP_PX },
+  transition: modeTransition,
 };
+
+/** Pitch form: always-mounted slot — avoids AnimatePresence height:auto exit sticks. */
+const compactModeOpen = { height: 'auto' as const, opacity: 1, marginTop: 0 };
+const compactModeClosed = { height: 0, opacity: 0, marginTop: -FIELDS_GAP_PX };
 
 const priceMotion = {
   initial: { opacity: 0, y: 12, height: 0 },
@@ -162,15 +159,8 @@ export function ServiceBookingForm({
       name: '',
       phone: '',
       message: '',
-      budget: '',
-      budgetCurrency: 'usd',
-      origin: '',
       carType: '',
       carBrand: '',
-      otherCity: false,
-      deliveryCity: '',
-      priceRange: '',
-      addons: [],
       companyWebsite: '',
     },
   });
@@ -188,28 +178,30 @@ export function ServiceBookingForm({
   }, [setValue]);
 
   const service = watch('service');
-  const origin = watch('origin');
-  const otherCity = watch('otherCity');
+  const isImport = isImportBookingServiceMode(service);
 
   const serviceOptions = useMemo(
     () => [
       { value: 'consultation', label: t('modeConsultation') },
-      { value: 'turnkey', label: t('modeTurnkey') },
-      { value: 'inspection', label: t('modeInspection') },
-      { value: 'expert', label: t('modeExpert') },
+      { value: 'usa', label: t('modeUsa') },
+      { value: 'korea', label: t('modeKorea') },
+      { value: 'europe', label: t('modeEurope') },
     ],
     [t],
   );
 
-  const originOptions = useMemo(() => localizeOptions(carOrigins, locale), [locale]);
   const typeOptions = useMemo(() => localizeOptions(carTypes, locale), [locale]);
   const brandOptions = useMemo(() => localizeOptions(carBrands, locale), [locale]);
-  const cityOptions = useMemo(() => localizeOptions(deliveryCities, locale), [locale]);
 
-  const turnkeyEstimate = useMemo(() => {
-    if (service !== 'turnkey') return null;
-    return estimateTurnkeyFee(priceList, origin);
-  }, [origin, priceList, service]);
+  const importEstimate = useMemo(() => {
+    if (!isImport) return null;
+    return estimateTurnkeyFee(priceList, service);
+  }, [isImport, priceList, service]);
+
+  /** Keep last import quote mounted while the pitch slot collapses, so height can tween. */
+  const lastImportEstimateRef = useRef(importEstimate);
+  if (importEstimate) lastImportEstimateRef.current = importEstimate;
+  const pitchEstimate = importEstimate ?? lastImportEstimateRef.current;
 
   const onSubmit = handleSubmit(async (data) => {
     setStatus(null);
@@ -233,30 +225,18 @@ export function ServiceBookingForm({
       rows.push({ field: 'message', value: data.message.trim().slice(0, MAX_MESSAGE) });
     }
 
-    if (!compact && data.service === 'turnkey') {
-      if (data.budget.trim()) {
-        rows.push({ field: 'budget', value: String(parseBudgetInput(data.budget)) });
-        rows.push({ field: 'budgetCurrency', value: data.budgetCurrency });
-      }
-      if (data.origin) rows.push({ field: 'origin', value: data.origin });
-      if (data.carType) rows.push({ field: 'carType', value: data.carType });
-      if (data.carBrand) rows.push({ field: 'carBrand', value: data.carBrand });
-      rows.push({ field: 'otherCity', value: data.otherCity ? 'true' : 'false' });
-      if (data.otherCity && data.deliveryCity) {
-        rows.push({ field: 'deliveryCity', value: data.deliveryCity });
-      }
-      if (turnkeyEstimate) {
+    if (isImportBookingServiceMode(data.service)) {
+      rows.push({ field: 'origin', value: data.service });
+      if (!compact && data.carType) rows.push({ field: 'carType', value: data.carType });
+      if (!compact && data.carBrand) rows.push({ field: 'carBrand', value: data.carBrand });
+      const estimate = estimateTurnkeyFee(priceList, data.service);
+      if (estimate) {
         rows.push({
           field: 'expectedPrice',
-          value: formatMoney(
-            turnkeyEstimate.amount,
-            turnkeyEstimate.currency,
-            turnkeyEstimate.from,
-          ),
+          value: formatMoney(estimate.amount, estimate.currency, estimate.from),
         });
       }
     }
-
 
     if (typeof window !== 'undefined' && window.location.href) {
       rows.push({ field: 'source', value: window.location.href });
@@ -282,15 +262,8 @@ export function ServiceBookingForm({
       phone: '',
       message: '',
       companyWebsite: '',
-      budget: '',
-      budgetCurrency: 'usd',
-      origin: '',
       carType: '',
       carBrand: '',
-      otherCity: false,
-      deliveryCity: '',
-      priceRange: '',
-      addons: [],
     });
     setStatus({
       kind: 'success',
@@ -414,207 +387,149 @@ export function ServiceBookingForm({
           />
         </div>
 
-        {!compact ? (
-          <>
-            <AnimatePresence mode='wait' initial={false}>
-          {service === 'turnkey' ? (
-            <motion.div key='turnkey' className={styles.modeFields} {...modeMotion}>
-              <div className={styles.budgetRow}>
+        {compact ? (
+          <motion.div
+            className={styles.modeFields}
+            initial={false}
+            animate={isImport ? compactModeOpen : compactModeClosed}
+            transition={modeTransition}
+            aria-hidden={!isImport}
+          >
+            {/*
+              Single height tween on this slot. Nested height:0→auto on the price
+              card was re-measuring mid-tween and snapping the submit button.
+              Last quote stays mounted so collapse still has measurable content.
+            */}
+            {pitchEstimate ? (
+              <div className={styles.price}>
+                <p className={styles.priceTitle}>{t('expectedPrice')}</p>
+                <div className={styles.priceValueSwap}>
+                  <AnimatePresence mode='wait' initial={false}>
+                    <motion.p
+                      key={`${pitchEstimate.amount}-${pitchEstimate.currency}-${pitchEstimate.from}`}
+                      className={styles.priceValue}
+                      {...priceValueMotion}
+                    >
+                      {formatMoney(
+                        pitchEstimate.amount,
+                        pitchEstimate.currency,
+                        pitchEstimate.from,
+                      )}
+                    </motion.p>
+                  </AnimatePresence>
+                </div>
+              </div>
+            ) : null}
+          </motion.div>
+        ) : (
+          <AnimatePresence initial={false}>
+            {isImport ? (
+              <motion.div key='import' className={styles.modeFields} {...modeMotion}>
+                <div className={styles.row}>
+                  <Controller
+                    control={control}
+                    name='carType'
+                    render={({ field }) => (
+                      <Select
+                        label={t('labelCarType')}
+                        options={typeOptions}
+                        value={field.value}
+                        onChange={field.onChange}
+                        searchable
+                        creatable
+                        placeholder={t('placeholderCarType')}
+                        searchPlaceholder={t('searchPlaceholder')}
+                        createLabel={(q) => t('useCustom', { value: q })}
+                        emptyLabel={t('emptyOptions')}
+                      />
+                    )}
+                  />
+                  <Controller
+                    control={control}
+                    name='carBrand'
+                    render={({ field }) => (
+                      <Select
+                        label={t('labelCarBrand')}
+                        options={brandOptions}
+                        value={field.value}
+                        onChange={field.onChange}
+                        searchable
+                        creatable
+                        placeholder={t('placeholderCarBrand')}
+                        searchPlaceholder={t('searchPlaceholder')}
+                        createLabel={(q) => t('useCustom', { value: q })}
+                        emptyLabel={t('emptyOptions')}
+                      />
+                    )}
+                  />
+                </div>
+
+                <AnimatePresence initial={false}>
+                  {importEstimate ? (
+                    <motion.div key='import-price' className={styles.price} {...priceMotion}>
+                      <p className={styles.priceTitle}>{t('expectedPrice')}</p>
+                      <div className={styles.priceValueSwap}>
+                        <AnimatePresence mode='wait' initial={false}>
+                          <motion.p
+                            key={`${importEstimate.amount}-${importEstimate.currency}-${importEstimate.from}`}
+                            className={styles.priceValue}
+                            {...priceValueMotion}
+                          >
+                            {formatMoney(
+                              importEstimate.amount,
+                              importEstimate.currency,
+                              importEstimate.from,
+                            )}
+                          </motion.p>
+                        </AnimatePresence>
+                      </div>
+                    </motion.div>
+                  ) : null}
+                </AnimatePresence>
+
                 <Controller
                   control={control}
-                  name='budget'
+                  name='message'
                   rules={{
-                    validate: (raw) => {
-                      if (!String(raw ?? '').trim()) return true;
-                      const n = parseBudgetInput(String(raw));
-                      return (Number.isFinite(n) && n > 0) || t('budgetInvalid');
-                    },
+                    validate: (raw) =>
+                      String(raw ?? '').length <= MAX_MESSAGE ||
+                      t('messageMax', { max: MAX_MESSAGE }),
                   }}
                   render={({ field, fieldState }) => (
-                    <Input
-                      name={field.name}
-                      ref={field.ref}
-                      onBlur={field.onBlur}
-                      value={field.value}
-                      onChange={(e) => field.onChange(formatBudgetInput(e.target.value))}
-                      inputMode='numeric'
-                      label={t('labelBudget')}
-                      placeholder={t('placeholderBudget')}
+                    <Textarea
+                      {...field}
+                      label={t('labelMessage')}
+                      placeholder={t('placeholderMessage')}
+                      rows={3}
                       error={fieldState.error?.message}
                     />
                   )}
                 />
+              </motion.div>
+            ) : (
+              <motion.div key='consultation' className={styles.modeFields} {...modeMotion}>
                 <Controller
                   control={control}
-                  name='budgetCurrency'
-                  render={({ field }) => (
-                    <div className={styles.currency} role='group' aria-label={t('labelCurrency')}>
-                      {budgetCurrencies.map((code) => (
-                        <button
-                          key={code}
-                          type='button'
-                          className={styles.currencyBtn}
-                          aria-pressed={field.value === code}
-                          onClick={() => field.onChange(code)}
-                        >
-                          {budgetCurrencyLabels[code]}
-                        </button>
-                      ))}
-                    </div>
-                  )}
-                />
-              </div>
-
-              <Controller
-                control={control}
-                name='origin'
-                render={({ field }) => (
-                  <Select
-                    label={t('labelOrigin')}
-                    options={originOptions}
-                    value={field.value}
-                    onChange={field.onChange}
-                    searchable={false}
-                    creatable={false}
-                    placeholder={t('placeholderOrigin')}
-                  />
-                )}
-              />
-
-              <div className={styles.row}>
-                <Controller
-                  control={control}
-                  name='carType'
-                  render={({ field }) => (
-                    <Select
-                      label={t('labelCarType')}
-                      options={typeOptions}
-                      value={field.value}
-                      onChange={field.onChange}
-                      searchable
-                      creatable
-                      placeholder={t('placeholderCarType')}
-                      searchPlaceholder={t('searchPlaceholder')}
-                      createLabel={(q) => t('useCustom', { value: q })}
-                      emptyLabel={t('emptyOptions')}
+                  name='message'
+                  rules={{
+                    validate: (raw) =>
+                      String(raw ?? '').length <= MAX_MESSAGE ||
+                      t('messageMax', { max: MAX_MESSAGE }),
+                  }}
+                  render={({ field, fieldState }) => (
+                    <Textarea
+                      {...field}
+                      label={t('labelMessage')}
+                      placeholder={t('placeholderMessage')}
+                      rows={4}
+                      error={fieldState.error?.message}
                     />
                   )}
                 />
-                <Controller
-                  control={control}
-                  name='carBrand'
-                  render={({ field }) => (
-                    <Select
-                      label={t('labelCarBrand')}
-                      options={brandOptions}
-                      value={field.value}
-                      onChange={field.onChange}
-                      searchable
-                      creatable
-                      placeholder={t('placeholderCarBrand')}
-                      searchPlaceholder={t('searchPlaceholder')}
-                      createLabel={(q) => t('useCustom', { value: q })}
-                      emptyLabel={t('emptyOptions')}
-                    />
-                  )}
-                />
-              </div>
-
-              <Controller
-                control={control}
-                name='otherCity'
-                render={({ field }) => (
-                  <label className={styles.checkbox}>
-                    <Checkbox.Root
-                      className={styles.checkboxBox}
-                      checked={field.value}
-                      onCheckedChange={(state) => field.onChange(state === true)}
-                    >
-                      <Checkbox.Indicator className={styles.checkboxIndicator}>
-                        <CheckIcon size={12} />
-                      </Checkbox.Indicator>
-                    </Checkbox.Root>
-                    <span className={styles.checkboxLabel}>{t('labelOtherCity')}</span>
-                  </label>
-                )}
-              />
-
-              <AnimatePresence initial={false}>
-                {otherCity ? (
-                  <motion.div key='city' {...modeMotion}>
-                    <Controller
-                      control={control}
-                      name='deliveryCity'
-                      rules={{
-                        validate: (raw) =>
-                          !otherCity || Boolean(String(raw ?? '').trim()) || t('required'),
-                      }}
-                      render={({ field, fieldState }) => (
-                        <Select
-                          label={t('labelDeliveryCity')}
-                          options={cityOptions}
-                          value={field.value}
-                          onChange={field.onChange}
-                          searchable
-                          creatable
-                          placeholder={t('placeholderDeliveryCity')}
-                          searchPlaceholder={t('searchPlaceholder')}
-                          createLabel={(q) => t('useCustom', { value: q })}
-                          emptyLabel={t('emptyOptions')}
-                          error={fieldState.error?.message}
-                        />
-                      )}
-                    />
-                  </motion.div>
-                ) : null}
-              </AnimatePresence>
-
-              <AnimatePresence initial={false}>
-                {turnkeyEstimate ? (
-                  <motion.div key='turnkey-price' className={styles.price} {...priceMotion}>
-                    <p className={styles.priceTitle}>{t('expectedPrice')}</p>
-                    <div className={styles.priceValueSwap}>
-                      <AnimatePresence mode='wait' initial={false}>
-                        <motion.p
-                          key={`${turnkeyEstimate.amount}-${turnkeyEstimate.currency}-${turnkeyEstimate.from}`}
-                          className={styles.priceValue}
-                          {...priceValueMotion}
-                        >
-                          {formatMoney(
-                            turnkeyEstimate.amount,
-                            turnkeyEstimate.currency,
-                            turnkeyEstimate.from,
-                          )}
-                        </motion.p>
-                      </AnimatePresence>
-                    </div>
-                  </motion.div>
-                ) : null}
-              </AnimatePresence>
-            </motion.div>
-          ) : null}
-
-        </AnimatePresence>
-
-        <Controller
-          control={control}
-          name='message'
-          rules={{
-            validate: (raw) =>
-              String(raw ?? '').length <= MAX_MESSAGE || t('messageMax', { max: MAX_MESSAGE }),
-          }}
-          render={({ field, fieldState }) => (
-            <Textarea
-              {...field}
-              label={t('labelMessage')}
-              placeholder={t('placeholderMessage')}
-              rows={service === 'consultation' || service === 'expert' ? 4 : 3}
-              error={fieldState.error?.message}
-            />
-          )}
-        />
-          </>
-        ) : null}
+              </motion.div>
+            )}
+          </AnimatePresence>
+        )}
       </div>
 
       {status?.kind === 'error' ? (

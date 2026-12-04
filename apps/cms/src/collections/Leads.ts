@@ -89,6 +89,10 @@ export const Leads: CollectionConfig = {
       defaultValue: 'general',
       options: [
         { label: { en: 'Consultation', uk: 'Консультація' }, value: 'consultation' },
+        { label: { en: 'Import from USA', uk: 'Пригон із США' }, value: 'usa' },
+        { label: { en: 'Import from Korea', uk: 'Пригон із Кореї' }, value: 'korea' },
+        { label: { en: 'Import from Europe', uk: 'Пригон із Європи' }, value: 'europe' },
+        // Legacy — kept so existing leads still display; not offered by the public form.
         { label: { en: 'Turnkey search', uk: 'Підбір під ключ' }, value: 'turnkey' },
         { label: { en: 'Inspection', uk: 'Перевірка перед покупкою' }, value: 'inspection' },
         { label: { en: 'Expert for a day', uk: 'Експерт на день' }, value: 'expert' },

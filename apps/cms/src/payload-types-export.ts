@@ -992,6 +992,9 @@ export interface Lead {
   type?:
     | (
         | 'consultation'
+        | 'usa'
+        | 'korea'
+        | 'europe'
         | 'turnkey'
         | 'inspection'
         | 'expert'

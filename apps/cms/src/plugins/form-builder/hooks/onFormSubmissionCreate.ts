@@ -104,6 +104,10 @@ export const onFormSubmissionCreate: CollectionAfterChangeHook<FormSubmission> =
         pickField(submissionData, ['type', 'leadType', 'lead_type']) || service || 'general';
       const allowedTypes = [
         'consultation',
+        'usa',
+        'korea',
+        'europe',
+        // Legacy — accept existing / historical submissions; not offered by the public form.
         'turnkey',
         'inspection',
         'expert',

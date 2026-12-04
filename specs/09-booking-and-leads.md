@@ -27,28 +27,31 @@ Reuse the AS Service layout:
 
 ### Service modes
 
-Always-visible single select (no search): `consultation` | `turnkey` | `inspection` | `expert`. Mode switch animates field sets; shared `name` / `phone` stay mounted.
+Always-visible single select (no search): `consultation` | `usa` | `korea` | `europe`. Mode switch animates field sets; shared `name` / `phone` stay mounted.
 
-| Mode | Fields | Expected price |
+| Surface | Fields |
+| --- | --- |
+| Pitch (top, `compact`) | service + name* + phone*; import modes also show the regional estimate |
+| Callback (bottom) | full set below |
+
+| Mode | Callback fields | Expected price |
 | --- | --- | --- |
 | `consultation` | name*, phone*, message≤500 | — |
-| `turnkey` | + budget (spaced digits) + currency uah/usd/eur, origin, carType, carBrand (creatable selects), otherCity + deliveryCity, message | regional `price-list` fee from selected origin |
-| `inspection` | + message | — (inspection fees no longer published on the price list) |
-| `expert` | name*, phone*, message | — (expert-for-a-day fee no longer published on the price list) |
+| `usa` / `korea` / `europe` | + optional carType, carBrand (creatable selects), message≤500 | matching regional `price-list` sheet (origin = mode) |
 
-Option lists (`carTypes`, `carBrands`, `carOrigins`, `deliveryCities`) live in `@autosearch/config`. Creatable Select: filter, pick, or free-text when no match.
+Option lists (`carTypes`, `carBrands`) live in `@autosearch/config`. Creatable Select: filter, pick, or free-text when no match. Unknown / legacy `?service=` values (`turnkey`, `inspection`, `expert`) fall through to consultation.
 
 Success UX: animated reward panel (not a silent status line). Fail closed: success only when `sendForm` returns `ok`.
 
 ### Submission fields
 
-Always: `service`, `type` (= service), `name`, `phone`, optional `message`, plus `source` (page URL). Mode extras as named keys (`budget`, `budgetCurrency`, `origin`, …). Lead hook maps `service`/`type` onto `leads.type` and stores extras on `leads.request.*` — `message` stays the visitor’s free-text only.
+Always: `service`, `type` (= service), `name`, `phone`, plus `source` (page URL). Callback may send optional `message` for any mode. Import modes send `origin` (= service), optional `carType` / `carBrand` (callback only), and `expectedPrice` when a sheet matches. Lead hook maps `service`/`type` onto `leads.type` and stores extras on `leads.request.*` — `message` stays the visitor’s free-text only.
 
 ### Autosearch extensions (same inbox)
 
 | Extra | How |
 | --- | --- |
-| Lead type | `service` / `type` → `leads.type` (`consultation` \| `turnkey` \| `inspection` \| `expert` \| legacy values) |
+| Lead type | `service` / `type` → `leads.type` (`consultation` \| `usa` \| `korea` \| `europe` \| legacy values) |
 | Consent | Checkbox → stored on lead (when present) |
 | UTM / page URL | Server action attaches from headers/referrer or client fields |
 
@@ -110,7 +113,7 @@ Seed a Form titled e.g. `AS Autosearch — Booking` with `submissionKind: 'lead'
 | Field | Source |
 | --- | --- |
 | `status` | `new` → `in-progress` → `won` / `lost` (Admin) |
-| `type` | `service` / `type` from submission (`consultation` \| `turnkey` \| `inspection` \| `expert` \| legacy) |
+| `type` | `service` / `type` from submission (`consultation` \| `usa` \| `korea` \| `europe` \| legacy) |
 | `name`, `phone`, `email`, `message` | Contact fields from `submissionData` (`message` = free-text only) |
 | `request.*` | Booking extras: `budget`, `budgetCurrency`, `origin`, `carType`, `carBrand`, `otherCity`, `deliveryCity`, `priceRange`, `addons`, `expectedPrice` |
 | `branch` | Optional relationship |

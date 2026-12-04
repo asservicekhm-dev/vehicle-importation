@@ -205,7 +205,7 @@ No inventory collections (`brands`, `models`, `cars`, car taxonomies, `car-featu
 
 ### `leads`
 
-- `type`: `callback` | `test-drive` | `trade-in` | `finance` | `general` (plus booking modes `consultation` | `turnkey` | `inspection` | `expert`).
+- `type`: `callback` | `test-drive` | `trade-in` | `finance` | `general` (plus booking modes `consultation` | `usa` | `korea` | `europe`, and legacy `turnkey` | `inspection` | `expert`).
 - `status`: `new` | `in-progress` | `won` | `lost`.
 - Contact fields + optional `branch` relation + source URL + UTM + consent + `formSubmission` link.
 - Spam: honeypot `companyWebsite` + CMS reject hook; web `sendForm` rate-limits before POST.

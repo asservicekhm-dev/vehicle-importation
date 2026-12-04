@@ -2,15 +2,24 @@ type Locale = 'ua' | 'en';
 
 export const bookingServiceModes = [
   'consultation',
-  'turnkey',
-  'inspection',
-  'expert',
+  'usa',
+  'korea',
+  'europe',
 ] as const;
 
 export type BookingServiceMode = (typeof bookingServiceModes)[number];
 
 export const isBookingServiceMode = (value: unknown): value is BookingServiceMode =>
   typeof value === 'string' && (bookingServiceModes as readonly string[]).includes(value);
+
+export const importBookingServiceModes = ['usa', 'korea', 'europe'] as const;
+
+export type ImportBookingServiceMode = (typeof importBookingServiceModes)[number];
+
+export const isImportBookingServiceMode = (
+  value: unknown,
+): value is ImportBookingServiceMode =>
+  typeof value === 'string' && (importBookingServiceModes as readonly string[]).includes(value);
 
 export type LocalizedOption = {
   value: string;

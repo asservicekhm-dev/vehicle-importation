@@ -10,6 +10,10 @@ export type LeadStatus = (typeof LEAD_STATUSES)[number];
 
 export const LEAD_TYPES = [
   'consultation',
+  'usa',
+  'korea',
+  'europe',
+  // Legacy — filter/display for existing leads; not offered by the public form.
   'turnkey',
   'inspection',
   'expert',

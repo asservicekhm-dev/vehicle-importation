@@ -396,7 +396,7 @@ function buildHomeLayoutUa(formId: string, media: MarketingMedia) {
       featured: {
         title: 'Підбір авто під ключ',
         body: 'Шукаємо авто під ваш запит і ведемо процес до кінця: поїздки в інші міста, авторинки, реєстрація в сервісному центрі МВС і передача вам.',
-        cta: customLink('Замовити', '?service=turnkey#callback'),
+        cta: customLink('Замовити', '#callback'),
         secondaryCta: customLink('Детальніше', '/services/pid-kliuch'),
         image: media.svcTurnkey,
       },
@@ -404,14 +404,14 @@ function buildHomeLayoutUa(formId: string, media: MarketingMedia) {
         {
           title: 'Перевірка авто перед покупкою',
           scope: 'Одне авто, яке ви обрали — пробіг, ДТП, ЛКП, ходова, документи.',
-          link: customLink('Замовити', '?service=inspection#callback'),
+          link: customLink('Замовити', '?service=consultation#callback'),
           secondaryLink: customLink('Детальніше', '/services/perevirka'),
           image: media.svcInspection,
         },
         {
           title: 'Експерт на день',
           scope: 'З 9:00 до 18:00 оглядаємо орієнтовно 5–8 авто разом з вами.',
-          link: customLink('Замовити', '?service=expert#callback'),
+          link: customLink('Замовити', '?service=consultation#callback'),
           secondaryLink: customLink('Детальніше', '/services/ekspert-na-den'),
           image: media.svcExpert,
         },
@@ -746,7 +746,7 @@ function buildHomeLayoutEn(
       featured: {
         title: 'Turnkey car search',
         body: 'We search from your preferences and support the full process: trips to other cities, car markets, registration at the MVS service centre, and handover.',
-        cta: customLink('Order', '?service=turnkey#callback'),
+        cta: customLink('Order', '#callback'),
         secondaryCta: customLink('Learn more', '/services/pid-kliuch'),
         image: media.svcTurnkey,
       },
@@ -754,14 +754,14 @@ function buildHomeLayoutEn(
         {
           title: 'Pre-purchase vehicle inspection',
           scope: 'One vehicle you chose — mileage, accidents, paint, chassis, documents.',
-          link: customLink('Order', '?service=inspection#callback'),
+          link: customLink('Order', '?service=consultation#callback'),
           secondaryLink: customLink('Learn more', '/services/perevirka'),
           image: media.svcInspection,
         },
         {
           title: 'Expert for a day',
           scope: 'From 9:00 to 18:00 we inspect about 5–8 vehicles with you.',
-          link: customLink('Order', '?service=expert#callback'),
+          link: customLink('Order', '?service=consultation#callback'),
           secondaryLink: customLink('Learn more', '/services/ekspert-na-den'),
           image: media.svcExpert,
         },

@@ -31,7 +31,7 @@ export function originGroup(priceList: PriceList | null | undefined, origin: str
   );
 }
 
-/** Flat regional fee for turnkey when an origin is selected. */
+/** Flat regional import fee when an origin (`usa` | `korea` | `europe`) is selected. */
 export function estimateTurnkeyFee(
   priceList: PriceList | null | undefined,
   origin: string,

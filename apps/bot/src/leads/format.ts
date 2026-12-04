@@ -25,6 +25,10 @@ const STATUS_LABEL: Record<LeadStatus, string> = {
 
 const TYPE_EMOJI: Record<string, string> = {
   consultation: '💬',
+  usa: '🇺🇸',
+  korea: '🇰🇷',
+  europe: '🇪🇺',
+  // Legacy types — existing leads only; not offered by the public form.
   turnkey: '🔑',
   inspection: '🔍',
   expert: '🧑‍💼',
@@ -37,6 +41,10 @@ const TYPE_EMOJI: Record<string, string> = {
 
 const TYPE_LABEL: Record<string, string> = {
   consultation: 'Консультація',
+  usa: 'Пригон із США',
+  korea: 'Пригон із Кореї',
+  europe: 'Пригон із Європи',
+  // Legacy types — existing leads only; not offered by the public form.
   turnkey: 'Підбір під ключ',
   inspection: 'Перевірка',
   expert: 'Експерт на день',

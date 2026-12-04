@@ -11,6 +11,10 @@ export const FILTER_STATUSES: Array<{ value: LeadStatus; label: string }> = [
 
 export const FILTER_TYPES: Array<{ value: string; label: string }> = [
   { value: 'consultation', label: '💬 Консультація' },
+  { value: 'usa', label: '🇺🇸 Пригон із США' },
+  { value: 'korea', label: '🇰🇷 Пригон із Кореї' },
+  { value: 'europe', label: '🇪🇺 Пригон із Європи' },
+  // Legacy — kept so staff can still filter existing leads; not offered by the public form.
   { value: 'turnkey', label: '🔑 Під ключ' },
   { value: 'inspection', label: '🔍 Перевірка' },
   { value: 'expert', label: '🧑‍💼 Експерт' },

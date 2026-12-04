@@ -49,7 +49,7 @@ type ServiceDef = {
 const SERVICES: ServiceDef[] = [
   {
     slug: 'services/perevirka',
-    mode: 'inspection',
+    mode: 'consultation',
     imageKey: 'inspection',
     ua: {
       title: 'Перевірка авто',
@@ -94,7 +94,7 @@ const SERVICES: ServiceDef[] = [
   },
   {
     slug: 'services/pid-kliuch',
-    mode: 'turnkey',
+    mode: '',
     imageKey: 'turnkey',
     ua: {
       title: 'Під ключ',
@@ -142,7 +142,7 @@ const SERVICES: ServiceDef[] = [
   },
   {
     slug: 'services/ekspert-na-den',
-    mode: 'expert',
+    mode: 'consultation',
     imageKey: 'expert',
     ua: {
       title: 'Експерт на день',
@@ -375,7 +375,10 @@ function buildLayout(
       blockName: 'info',
       title: copy.infoTitle,
       body: copy.infoBody,
-      primaryCta: customLink(orderLabel, `/?service=${service.mode}#callback`),
+      primaryCta: customLink(
+        orderLabel,
+        service.mode ? `/?service=${service.mode}#callback` : '/#callback',
+      ),
       secondaryCta: customLink(locale === 'ua' ? 'Усі послуги' : 'All services', '/#services'),
     },
     {
