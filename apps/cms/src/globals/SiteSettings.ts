@@ -15,7 +15,7 @@ export const SiteSettings: GlobalConfig = {
       name: 'siteName',
       type: 'text',
       localized: true,
-      defaultValue: 'AS Autosearch',
+      defaultValue: 'Autosearch',
       label: 'Site name',
     },
     {

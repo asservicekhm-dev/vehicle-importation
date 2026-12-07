@@ -106,7 +106,7 @@ Mirror the existing form-builder hook behaviour, with a clearer Autosearch namin
 | `lead` (preferred) / `contact` (alias for parity) | Also create `leads` row |
 | `newsletter` | Optional newsletter collection (if kept) |
 
-Seed a Form titled e.g. `AS Autosearch — Booking` with `submissionKind: 'lead'`, UA/EN labels, button “Записатись” / “Book” (or dealership-specific CTA).
+Seed a Form titled e.g. `Autosearch — Booking` with `submissionKind: 'lead'`, UA/EN labels, button “Записатись” / “Book” (or dealership-specific CTA).
 
 ### `leads` fields (inbox)
 

@@ -9,7 +9,7 @@ import { getMediaUrl } from '@/lib/cms/resolveMediaUrl';
 import type { Config } from '@autosearch/cms/payload-types';
 import { defaultLocale, type Locale, locales, localeToHreflang } from '@autosearch/config';
 
-const SITE_NAME = 'AS Autosearch';
+const SITE_NAME = 'Autosearch';
 
 export function siteOrigin(): string {
   const raw = process.env.NEXT_PUBLIC_URL?.trim() || 'http://localhost:3000';

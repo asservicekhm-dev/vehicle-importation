@@ -6,7 +6,8 @@ import config from '../payload.config';
 import { upsertPageBySlug } from './lib/upsert';
 import { upsertMediaByFilename } from './lib/upsertMedia';
 
-const BOOKING_FORM_TITLE = 'AS Autosearch — Booking';
+const BOOKING_FORM_TITLE = 'Autosearch — Booking';
+const LEGACY_BOOKING_FORM_TITLE = 'AS Autosearch — Booking';
 
 const skip = { skipRevalidate: true } as const;
 
@@ -179,7 +180,12 @@ async function seedMarketingMedia(payload: Payload): Promise<MarketingMedia> {
 async function upsertBookingForm(payload: Payload): Promise<string> {
   const existing = await payload.find({
     collection: 'forms',
-    where: { title: { equals: BOOKING_FORM_TITLE } },
+    where: {
+      or: [
+        { title: { equals: BOOKING_FORM_TITLE } },
+        { title: { equals: LEGACY_BOOKING_FORM_TITLE } },
+      ],
+    },
     limit: 1,
     depth: 0,
   });
@@ -347,7 +353,7 @@ function buildHomeLayoutUa(formId: string, media: MarketingMedia) {
       title: 'Автопідбір під ваш запит з',
       titleAccent: 'Autosearch',
       description:
-        'AS Autosearch допомагає знайти й привезти авто зі США, Європи та Кореї — з перевіркою, прозорим кошторисом і супроводом до реєстрації в сервісному центрі МВС.',
+        'Autosearch допомагає знайти й привезти авто зі США, Європи та Кореї — з перевіркою, прозорим кошторисом і супроводом до реєстрації в сервісному центрі МВС.',
       cta: customLink('Дізнатись більше', '#services'),
       stats: [
         { value: '5+', label: 'років\nдосвіду', image: media.about1 },
@@ -435,7 +441,7 @@ function buildHomeLayoutUa(formId: string, media: MarketingMedia) {
       blockType: 'comparison-block' as const,
       blockName: 'comparison',
       eyebrow: 'Порівняння',
-      title: 'Самостійно чи з AS Autosearch',
+      title: 'Самостійно чи з Autosearch',
       intro: 'Різниця — у контролі ціни, стану авто й супроводі до отримання ключів.',
       leftColumn: {
         heading: 'Без перевіреного партнера',
@@ -447,7 +453,7 @@ function buildHomeLayoutUa(formId: string, media: MarketingMedia) {
         ],
       },
       rightColumn: {
-        heading: 'З AS Autosearch',
+        heading: 'З Autosearch',
         items: [
           { text: 'Погоджений кошторис і фіксація в договорі' },
           { text: 'Перевірка та діагностика до покупки' },
@@ -695,7 +701,7 @@ function buildHomeLayoutEn(
       title: 'Car search tailored to you with',
       titleAccent: 'Autosearch',
       description:
-        'AS Autosearch helps find and import cars from the USA, Europe and Korea — with inspection, a clear estimate, and support through MVS registration.',
+        'Autosearch helps find and import cars from the USA, Europe and Korea — with inspection, a clear estimate, and support through MVS registration.',
       cta: customLink('Learn more', '#services'),
       stats: [
         { value: '5+', label: 'years of\nexperience', image: media.about1 },
@@ -786,8 +792,9 @@ function buildHomeLayoutEn(
       blockType: 'comparison-block' as const,
       blockName: 'comparison',
       eyebrow: 'Comparison',
-      title: 'On your own or with AS Autosearch',
-      intro: 'The difference is control over price, vehicle condition and support through handover.',
+      title: 'On your own or with Autosearch',
+      intro:
+        'The difference is control over price, vehicle condition and support through handover.',
       leftColumn: {
         heading: 'Without a trusted partner',
         items: [
@@ -798,7 +805,7 @@ function buildHomeLayoutEn(
         ],
       },
       rightColumn: {
-        heading: 'With AS Autosearch',
+        heading: 'With Autosearch',
         items: [
           { text: 'Agreed estimate fixed in the contract' },
           { text: 'Inspection and diagnostics before purchase' },
@@ -1009,7 +1016,7 @@ async function main(): Promise<void> {
       _status: 'published',
       layout: buildHomeLayoutUa(formId, media),
       meta: {
-        title: 'AS Autosearch — Автопідбір',
+        title: 'Autosearch — Автопідбір',
         description: 'Професійний автопідбір під ваш запит.',
       },
     },
@@ -1036,7 +1043,7 @@ async function main(): Promise<void> {
       _status: 'published',
       layout: buildHomeLayoutEn(formId, uaLayout, media),
       meta: {
-        title: 'AS Autosearch — Car search',
+        title: 'Autosearch — Car search',
         description: 'Professional car search tailored to your request.',
       },
     },

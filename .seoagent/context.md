@@ -1,6 +1,6 @@
 # Business Context
 
-- **Name:** AS Autosearch (Автопідбір)
+- **Name:** Autosearch (Автопідбір)
 - **Type:** LOCAL — office in Khmelnytskyi; clients are private buyers across Ukraine; inspectors travel to other cities. Not online-only.
 - **Audience:** Private car buyers in Ukraine who worry about hidden costs, a hidden crash history, and wound-back mileage
 - **Industry:** Car search and import (pre-purchase inspection and turnkey buying), not a dealership and not a parts catalog
@@ -20,7 +20,7 @@
 
 # Writing Instructions
 
-- Write in Ukrainian for `ua` and English for `en`. Brand name stays AS Autosearch.
+- Write in Ukrainian for `ua` and English for `en`. Brand name stays Autosearch.
 - The site sells an inspection and a search, not a car inventory. Do not describe a catalog, a search wizard, new/used/trade-in/finance, or a parts selector.
 - Prices above are the spec sheet. Do not publish a price on a page until it is confirmed in the CMS price list or on the live site.
 

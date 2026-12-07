@@ -1,4 +1,4 @@
-# 07 — Domain mapping (AS Autosearch)
+# 07 — Domain mapping (Autosearch)
 
 Maps product needs onto patterns from AS Service. Product decisions below supersede the earlier “dealership / New·Used·Trade-in·Finance” framing.
 
@@ -6,7 +6,7 @@ Maps product needs onto patterns from AS Service. Product decisions below supers
 
 ## Product framing
 
-| AS Service (source) | AS Autosearch (target) |
+| AS Service (source) | Autosearch (target) |
 | --- | --- |
 | Auto repair / maintenance site | Car search & import (“Автопідбір”) marketing site |
 | Services catalog + single service pages | Services landings for the five offerings below |
@@ -106,7 +106,7 @@ booking-form-block           # early pitch (selling copy) — same Form as botto
 about-intro-block
 why-choose-us-block          # trust reasons
 directions-block             # five services: featured turnkey + four scope rows
-comparison-block             # without partner vs with AS Autosearch
+comparison-block             # without partner vs with Autosearch
 price-list-block             # reads the price-list global
 inspection-checklist-block   # contents of pre-purchase inspection
 turnkey-route-block          # Budget → … → MVS registration → Handover

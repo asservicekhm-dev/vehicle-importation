@@ -29,38 +29,38 @@ async function main(): Promise<void> {
   const logoLightId = await upsertMediaByFilename(payload, {
     filePath: path.join(brandDir, 'logo-light.webp'),
     filename: 'logo-light.webp',
-    altUa: 'AS Autosearch',
-    altEn: 'AS Autosearch',
+    altUa: 'Autosearch',
+    altEn: 'Autosearch',
   });
   const logoDarkId = await upsertMediaByFilename(payload, {
     filePath: path.join(brandDir, 'logo-dark.webp'),
     filename: 'logo-dark.webp',
-    altUa: 'AS Autosearch',
-    altEn: 'AS Autosearch',
+    altUa: 'Autosearch',
+    altEn: 'Autosearch',
   });
   const faviconLightId = await upsertMediaByFilename(payload, {
     filePath: path.join(brandDir, 'favicon-light.webp'),
     filename: 'favicon-light.webp',
-    altUa: 'Іконка AS Autosearch',
-    altEn: 'AS Autosearch icon',
+    altUa: 'Іконка Autosearch',
+    altEn: 'Autosearch icon',
   });
   const faviconDarkId = await upsertMediaByFilename(payload, {
     filePath: path.join(brandDir, 'favicon-dark.webp'),
     filename: 'favicon-dark.webp',
-    altUa: 'Іконка AS Autosearch',
-    altEn: 'AS Autosearch icon',
+    altUa: 'Іконка Autosearch',
+    altEn: 'Autosearch icon',
   });
   const appleTouchLightId = await upsertMediaByFilename(payload, {
     filePath: path.join(brandDir, 'apple-touch-icon-light.webp'),
     filename: 'apple-touch-icon-light.webp',
-    altUa: 'AS Autosearch',
-    altEn: 'AS Autosearch',
+    altUa: 'Autosearch',
+    altEn: 'Autosearch',
   });
   const appleTouchDarkId = await upsertMediaByFilename(payload, {
     filePath: path.join(brandDir, 'apple-touch-icon-dark.webp'),
     filename: 'apple-touch-icon-dark.webp',
-    altUa: 'AS Autosearch',
-    altEn: 'AS Autosearch',
+    altUa: 'Autosearch',
+    altEn: 'Autosearch',
   });
 
   payload.logger.info('Seeding social icons (WebP)…');
@@ -80,8 +80,8 @@ async function main(): Promise<void> {
   payload.logger.info('Seeding globals (ua + en)…');
 
   await updateGlobalLocale(payload, 'site-settings', 'ua', {
-    siteName: 'AS Autosearch',
-    defaultMetaTitle: 'AS Autosearch — Автопідбір',
+    siteName: 'Autosearch',
+    defaultMetaTitle: 'Autosearch — Автопідбір',
     defaultMetaDescription: 'Професійний автопідбір під ваш запит.',
     defaultTheme: 'system',
     enableThemeToggle: true,
@@ -92,8 +92,8 @@ async function main(): Promise<void> {
   });
 
   await updateGlobalLocale(payload, 'site-settings', 'en', {
-    siteName: 'AS Autosearch',
-    defaultMetaTitle: 'AS Autosearch — Car search',
+    siteName: 'Autosearch',
+    defaultMetaTitle: 'Autosearch — Car search',
     defaultMetaDescription: 'Professional car search tailored to your request.',
     defaultTheme: 'system',
     enableThemeToggle: true,
@@ -193,9 +193,9 @@ async function main(): Promise<void> {
   await updateGlobalLocale(payload, 'footer', 'ua', {
     logoLight: logoLightId,
     logoDark: logoDarkId,
-    logoText: 'AS Autosearch',
+    logoText: 'Autosearch',
     description: 'Автопідбір під ваш запит.',
-    copyrightText: 'Автопідбір «AS Autosearch» (c) 2026. Усі права захищено.',
+    copyrightText: 'Автопідбір «Autosearch» (c) 2026. Усі права захищено.',
     navItems: [
       { link: { type: 'custom', label: 'Автопідбір', url: '/' } },
       { link: { type: 'custom', label: 'Послуги', url: '/#services' } },
@@ -211,9 +211,9 @@ async function main(): Promise<void> {
   await updateGlobalLocale(payload, 'footer', 'en', {
     logoLight: logoLightId,
     logoDark: logoDarkId,
-    logoText: 'AS Autosearch',
+    logoText: 'Autosearch',
     description: 'Car search tailored to your request.',
-    copyrightText: 'Car search “AS Autosearch” (c) 2026. All rights reserved.',
+    copyrightText: 'Car search “Autosearch” (c) 2026. All rights reserved.',
     navItems: [
       { id: footerNavIds[0], link: { type: 'custom', label: 'Car search', url: '/' } },
       { id: footerNavIds[1], link: { type: 'custom', label: 'Services', url: '/#services' } },

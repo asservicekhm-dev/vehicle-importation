@@ -1,6 +1,6 @@
 # 01 — Architecture
 
-Starter-spec for **AS Autosearch** (car dealership landing), distilled from the AS Service monorepo at `wayon/landing`. Same stack; clean naming; no legacy Wayon/GoGym surface.
+Starter-spec for **Autosearch** (car dealership landing), distilled from the AS Service monorepo at `wayon/landing`. Same stack; clean naming; no legacy Wayon/GoGym surface.
 
 ## Verdict summary
 

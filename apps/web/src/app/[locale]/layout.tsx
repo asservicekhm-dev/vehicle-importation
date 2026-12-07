@@ -42,7 +42,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const locale = localeParam as Locale;
   const { siteSettings } = await getGlobals(locale);
-  const siteName = siteSettings?.siteName?.trim() || 'AS Autosearch';
+  const siteName = siteSettings?.siteName?.trim() || 'Autosearch';
   const description = siteSettings?.defaultMetaDescription?.trim() || undefined;
 
   return {

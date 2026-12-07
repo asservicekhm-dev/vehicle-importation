@@ -30,7 +30,7 @@
     "originLabel": "Ринок"
   },
   "Header": {
-    "brand": "AS Autosearch",
+    "brand": "Autosearch",
     "navAbout": "Як ми працюємо",
     "navServices": "Послуги",
     "navPricing": "Ціни",
@@ -44,11 +44,11 @@
     "socialsAria": "Соціальні мережі"
   },
   "Footer": {
-    "brand": "AS Autosearch",
+    "brand": "Autosearch",
     "navAbout": "Про нас",
     "navServices": "Послуги",
     "navContacts": "Контакти",
-    "copyright": "Автопідбір «AS Autosearch» (c) 2026. Усі права захищено.",
+    "copyright": "Автопідбір «Autosearch» (c) 2026. Усі права захищено.",
     "backToTop": "Вгору",
     "backToTopAria": "На початок сторінки",
     "navAria": "Навігація в підвалі"

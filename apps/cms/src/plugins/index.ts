@@ -9,7 +9,7 @@ import type { Page } from '@/payload-types';
 import { formBuilder } from './form-builder';
 
 const generateTitle: GenerateTitle<Page> = ({ doc }) => {
-  return doc?.title ? `${doc.title} | AS Autosearch` : 'AS Autosearch';
+  return doc?.title ? `${doc.title} | Autosearch` : 'Autosearch';
 };
 
 const generateURL: GenerateURL<Page> = ({ doc }) => {

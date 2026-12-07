@@ -6,7 +6,8 @@ import config from '../payload.config';
 import { upsertPageBySlug } from './lib/upsert';
 import { upsertMediaByFilename } from './lib/upsertMedia';
 
-const BOOKING_FORM_TITLE = 'AS Autosearch — Booking';
+const BOOKING_FORM_TITLE = 'Autosearch — Booking';
+const LEGACY_BOOKING_FORM_TITLE = 'AS Autosearch — Booking';
 const skip = { skipRevalidate: true } as const;
 
 const marketingDir = path.resolve(
@@ -274,7 +275,12 @@ const SERVICES: ServiceDef[] = [
 async function findBookingFormId(payload: Payload): Promise<string> {
   const existing = await payload.find({
     collection: 'forms',
-    where: { title: { equals: BOOKING_FORM_TITLE } },
+    where: {
+      or: [
+        { title: { equals: BOOKING_FORM_TITLE } },
+        { title: { equals: LEGACY_BOOKING_FORM_TITLE } },
+      ],
+    },
     limit: 1,
     depth: 0,
   });
@@ -438,7 +444,7 @@ async function main(): Promise<void> {
         _status: 'published',
         layout: buildLayout(service, 'ua', formId, imageId),
         meta: {
-          title: `${service.ua.heroTitle} — AS Autosearch`,
+          title: `${service.ua.heroTitle} — Autosearch`,
           description: service.ua.heroDesc,
         },
       },
@@ -466,7 +472,7 @@ async function main(): Promise<void> {
         _status: 'published',
         layout: buildLayout(service, 'en', formId, imageId, uaLayout),
         meta: {
-          title: `${service.en.heroTitle} — AS Autosearch`,
+          title: `${service.en.heroTitle} — Autosearch`,
           description: service.en.heroDesc,
         },
       },

@@ -18,7 +18,7 @@ function section(title: string, rows: { title?: string; url: string; description
 
 export async function GET() {
   const { siteSettings } = await getGlobals(defaultLocale);
-  const name = siteSettings?.siteName?.trim() || 'AS Autosearch';
+  const name = siteSettings?.siteName?.trim() || 'Autosearch';
   const description = siteSettings?.defaultMetaDescription?.trim();
   const urls = await listPublicUrls();
 

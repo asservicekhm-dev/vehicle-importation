@@ -103,7 +103,7 @@ export function siteJsonLd(input: {
   contacts: Contact | null;
   siteSettings: SiteSetting | null;
 }): Json {
-  const siteName = input.siteSettings?.siteName?.trim() || 'AS Autosearch';
+  const siteName = input.siteSettings?.siteName?.trim() || 'Autosearch';
   const description = input.siteSettings?.defaultMetaDescription?.trim() || undefined;
   const logo =
     getMediaUrl(input.header?.logoLight) ||
@@ -208,7 +208,7 @@ export async function blogJsonLd(post: Blog, locale: Locale, labels: { home: str
   if (!title || !post.slug?.trim()) return [];
 
   const { header, siteSettings } = await getGlobals(locale);
-  const siteName = siteSettings?.siteName?.trim() || 'AS Autosearch';
+  const siteName = siteSettings?.siteName?.trim() || 'Autosearch';
   const logo = getMediaUrl(header?.logoLight) || getMediaUrl(header?.logoDark);
   const image = getMediaUrl(post.meta?.image) || getMediaUrl(post.thumbnail);
   const url = localizedPageUrl(locale, `blog/${post.slug.trim()}`);

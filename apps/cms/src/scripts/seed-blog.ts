@@ -112,26 +112,34 @@ async function upsertCategory(payload: Payload): Promise<string> {
   return created.id;
 }
 
+const AUTHOR_SLUG = 'autosearch';
+
 async function upsertAuthor(payload: Payload): Promise<string> {
   const existing = await payload.find({
     collection: 'blog-authors',
-    where: { slug: { equals: 'as-autosearch' } },
+    where: {
+      or: [{ slug: { equals: AUTHOR_SLUG } }, { slug: { equals: 'as-autosearch' } }],
+    },
     limit: 1,
     depth: 0,
   });
+  const authorData = {
+    ua: { name: 'Autosearch', role: 'Команда автопідбору', slug: AUTHOR_SLUG },
+    en: { name: 'Autosearch', role: 'Car search team', slug: AUTHOR_SLUG },
+  };
   if (existing.docs[0]?.id) {
     await payload.update({
       collection: 'blog-authors',
       id: existing.docs[0].id,
       locale: 'ua',
-      data: { name: 'AS Autosearch', role: 'Команда автопідбору', slug: 'as-autosearch' },
+      data: authorData.ua,
       context: skip,
     });
     await payload.update({
       collection: 'blog-authors',
       id: existing.docs[0].id,
       locale: 'en',
-      data: { name: 'AS Autosearch', role: 'Car search team', slug: 'as-autosearch' },
+      data: authorData.en,
       context: skip,
     });
     return existing.docs[0].id;
@@ -140,14 +148,14 @@ async function upsertAuthor(payload: Payload): Promise<string> {
   const created = await payload.create({
     collection: 'blog-authors',
     locale: 'ua',
-    data: { name: 'AS Autosearch', role: 'Команда автопідбору', slug: 'as-autosearch' },
+    data: authorData.ua,
     context: skip,
   });
   await payload.update({
     collection: 'blog-authors',
     id: created.id,
     locale: 'en',
-    data: { name: 'AS Autosearch', role: 'Car search team', slug: 'as-autosearch' },
+    data: authorData.en,
     context: skip,
   });
   return created.id;
@@ -181,7 +189,7 @@ async function upsertPost(
     author: args.authorId,
     _status: 'published' as const,
     meta: {
-      title: `${args.ua.title} — AS Autosearch`,
+      title: `${args.ua.title} — Autosearch`,
       description: args.ua.excerpt,
       image: args.thumbnailId,
     },
@@ -197,7 +205,7 @@ async function upsertPost(
     author: args.authorId,
     _status: 'published' as const,
     meta: {
-      title: `${args.en.title} — AS Autosearch`,
+      title: `${args.en.title} — Autosearch`,
       description: args.en.excerpt,
       image: args.thumbnailId,
     },
@@ -360,7 +368,7 @@ async function main(): Promise<void> {
       layout: [],
       blogReadMoreLabel: 'Читати далі',
       meta: {
-        title: 'Блог — AS Autosearch',
+        title: 'Блог — Autosearch',
         description: 'Поради з автопідбору та імпорту.',
       },
     },
@@ -375,7 +383,7 @@ async function main(): Promise<void> {
       layout: [],
       blogReadMoreLabel: 'Read more',
       meta: {
-        title: 'Blog — AS Autosearch',
+        title: 'Blog — Autosearch',
         description: 'Tips on car search and import.',
       },
     },

@@ -1,6 +1,6 @@
-# AS Autosearch — starter spec
+# Autosearch — starter spec
 
-Reusable, code-derived blueprint for a new **AS Autosearch** car-dealership landing. Same architecture as the AS Service monorepo (`wayon/landing`), clean naming, **light/dark theme switch**, no GoGym/Wayon legacy surface.
+Reusable, code-derived blueprint for a new **Autosearch** car-dealership landing. Same architecture as the AS Service monorepo (`wayon/landing`), clean naming, **light/dark theme switch**, no GoGym/Wayon legacy surface.
 
 **Inputs:** this repository’s code only (not Figma).  
 **Output:** bootstrap a greenfield `@autosearch/*` monorepo from the docs below.

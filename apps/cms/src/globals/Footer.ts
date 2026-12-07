@@ -86,7 +86,7 @@ export const Footer: GlobalConfig = {
       type: 'array',
     },
     {
-      defaultValue: '© AS Autosearch. All rights reserved.',
+      defaultValue: '© Autosearch. All rights reserved.',
       label: 'Copyright line',
       localized: true,
       name: 'copyrightText',

@@ -1,6 +1,6 @@
-# AS Autosearch
+# Autosearch
 
-Website for **AS Autosearch**, a car-search and import business (“Автопідбір”). Payload CMS 3 + Next.js 15 monorepo. Ukrainian is the default language; English is second.
+Website for **Autosearch**, a car-search and import business (“Автопідбір”). Payload CMS 3 + Next.js 15 monorepo. Ukrainian is the default language; English is second.
 
 **Current:** Milestone 5 (secondary IA) shipped. **Milestone 6** (infra harden) adds Docker, `.deploy`, CI/deploy, seed backup, and `pnpm new`.
 

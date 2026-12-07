@@ -30,7 +30,7 @@
     "originLabel": "Market"
   },
   "Header": {
-    "brand": "AS Autosearch",
+    "brand": "Autosearch",
     "navAbout": "How we work",
     "navServices": "Services",
     "navPricing": "Pricing",
@@ -44,11 +44,11 @@
     "socialsAria": "Social links"
   },
   "Footer": {
-    "brand": "AS Autosearch",
+    "brand": "Autosearch",
     "navAbout": "About",
     "navServices": "Services",
     "navContacts": "Contacts",
-    "copyright": "Car search “AS Autosearch” (c) 2026. All rights reserved.",
+    "copyright": "Car search “Autosearch” (c) 2026. All rights reserved.",
     "backToTop": "Back to top",
     "backToTopAria": "Back to top of page",
     "navAria": "Footer navigation"

@@ -16,7 +16,8 @@ import {
 
 import config from '../payload.config';
 
-const SEED_FORM_TITLE = 'AS Autosearch — Bot seed (no fan-out)';
+const SEED_FORM_TITLE = 'Autosearch — Bot seed (no fan-out)';
+const LEGACY_SEED_FORM_TITLE = 'AS Autosearch — Bot seed (no fan-out)';
 const SOURCE_PREFIX = 'https://seed.local/bot-debug/';
 const LEAD_COUNT = 30;
 
@@ -67,13 +68,24 @@ function phoneFor(index: number): string {
 async function ensureSeedForm(payload: Payload): Promise<string> {
   const existing = await payload.find({
     collection: 'forms',
-    where: { title: { equals: SEED_FORM_TITLE } },
+    where: {
+      or: [{ title: { equals: SEED_FORM_TITLE } }, { title: { equals: LEGACY_SEED_FORM_TITLE } }],
+    },
     limit: 1,
     depth: 0,
   });
 
   if (existing.docs[0]?.id) {
-    return String(existing.docs[0].id);
+    const id = String(existing.docs[0].id);
+    if (existing.docs[0].title !== SEED_FORM_TITLE) {
+      await payload.update({
+        collection: 'forms',
+        id,
+        data: { title: SEED_FORM_TITLE },
+        overrideAccess: true,
+      });
+    }
+    return id;
   }
 
   const created = await payload.create({

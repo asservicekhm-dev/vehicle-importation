@@ -1,4 +1,4 @@
-# 10 — Design direction (AS Autosearch)
+# 10 — Design direction (Autosearch)
 
 Concrete design seed before M4 marketing blocks. Identity source: AS Service. Trust mechanics borrowed from Yastreb Car; look is not.
 
@@ -61,7 +61,7 @@ Dropped in dark: periwinkle `#8FA0EC`, `#4A5FC4` / `#5468CF`. Error `#FF8A85` an
 ## Layout wireframe (left-aligned, 12-column)
 
 ```
-HEADER   [AS Autosearch]  (Послуги  Як ми працюємо  Контакти)  (phone) (theme)(ua/en)
+HEADER   [Autosearch]  (Послуги  Як ми працюємо  Контакти)  (phone) (theme)(ua/en)
 HERO  ┌──────────────────────────────── rounded 26 photo ───────────────────────────┐
       │ АВТО ПІД КЛЮЧ                                              [ car, clear ]     │
       │ ІЗ США, ЄВРОПИ ТА КОРЕЇ                                                      │
