@@ -97,12 +97,6 @@ Seed values and product tables: [07-domain-and-pages.md](./07-domain-and-pages.m
 | `reviews-block` | Review cards |
 | `service-faq-block` | FAQ + contact panel |
 | `booking-form-block` | Lead form + image (Home may use twice: early pitch + bottom callback) |
-| `service-hero-block` | Full-width image banner |
-| `service-info-block` | Intro + buttons |
-| `service-feature-cards-block` | Stacked feature cards |
-| `service-gallery-block` | Media row + video overlay |
-| `service-benefits-block` | Benefit scroller |
-| `related-services-block` | Compact card grid |
 | `team-block` | Team carousel |
 | `video-banner-block` | Video + quote |
 | `car-brands-block` | Brand logo marquee |
@@ -129,11 +123,9 @@ Article content (rename from Explore; keep for blog/legal):
 | Slug | Repurpose |
 | --- | --- |
 | `popular-services-block` | Features / departments; prefer relation to `services` |
-| `directions-block` | Five Autosearch services (featured turnkey + four scope rows) |
 | `inspection-checklist-block` | Contents of pre-purchase inspection |
 | `turnkey-route-block` | Turnkey journey; ends with MVS registration + handover |
 | `services-catalog-block` | Service/department tiles with CMS filters (no inventory) |
-| `related-services-block` | Relationship-driven related services |
 | `car-brands-block` | Marketing logo marquee — manual CMS logos (no `brands` collection) |
 | `booking-form-block` + `contacts-form-block` | Merge into one `lead-form-block` |
 | `parts-info` / `parts-why` / `parts-how` / `parts-need` | Generic info / why / steps / CTA panels |

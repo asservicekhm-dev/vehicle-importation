@@ -43,22 +43,18 @@ Section note: depending on budget and the car, the expert calculates and offers 
 
 ```
 /                         Home (single marketing landing; About + Contacts are sections)
-/services/perevirka       Pre-purchase inspection
-/services/pid-kliuch      Turnkey car search
-/services/ekspert-na-den  Expert for a day
-/services/diagnostyka     Computer diagnostics
-/services/vyizd           Travel to other cities
 /blog                     News
 /blog/[slug]              Post
 /privacy (etc.)           Information viewType
 ```
+
+Former service landings (`/services/perevirka`, `/services/pid-kliuch`, `/services/ekspert-na-den`, `/services/diagnostyka`, `/services/vyizd`) are removed; `seed:services` deletes those pages and upserts 301 redirects to `/`.
 
 **Home section anchors (primary chrome — header / footer):** not separate pages in v1.
 
 | Anchor | Section |
 | --- | --- |
 | `#about` | `about-intro-block` |
-| `#services` | Directions / services |
 | `#route` | Turnkey route (“how we work”) |
 | `#prices` | Price list |
 | `#contacts` | Contacts band (footer `id="contacts"` + coverage) |
@@ -72,8 +68,7 @@ Locales: Ukrainian (`ua`) unprefixed by default; English (`en`) under `/en/…`.
 
 | Page | Mechanism | Primary blocks / collections |
 | --- | --- | --- |
-| Home | `Pages` viewType `home` | auto-hero, early booking-form (pitch), about-intro, why-choose-us, directions, comparison, price-list, inspection-checklist, turnkey-route, ukraine-coverage, testimonials, faq, booking-form (callback); About + Contacts live here as sections |
-| Service landing | `Pages` or `services` collection + blocks | Same stack as AS single-service |
+| Home | `Pages` viewType `home` | auto-hero, early booking-form (pitch), about-intro, why-choose-us, comparison, price-list, inspection-checklist, turnkey-route, ukraine-coverage, testimonials, faq, booking-form (callback); About + Contacts live here as sections |
 | Blog | viewType `blog` + collection | Existing Blog views |
 | Legal | viewType `information` | Rich text / article blocks |
 
@@ -105,7 +100,6 @@ auto-hero-block              # origins USA / Europe / Korea switcher
 booking-form-block           # early pitch (selling copy) — same Form as bottom
 about-intro-block
 why-choose-us-block          # trust reasons
-directions-block             # five services: featured turnkey + four scope rows
 comparison-block             # without partner vs with Autosearch
 price-list-block             # reads the price-list global
 inspection-checklist-block   # contents of pre-purchase inspection
@@ -116,25 +110,12 @@ service-faq-block
 booking-form-block           # bottom callback
 ```
 
-### Service landing (CMS)
-
-```
-page-breadcrumbs-block
-service-hero / gallery
-service-info (summary + CTAs)
-service-feature-cards
-service-benefits
-related-services
-booking-form-block
-```
-
 ## viewType / collection checklist
 
 | Need | Use |
 | --- | --- |
 | Marketing landings | `pages` + blocks |
 | Leads inbox | `leads` (replacing contact-submissions) |
-| Service landings | `pages` (or later `services` collection) |
 | News | `blog*` |
 | Nav / chrome | globals Header, Footer, Contacts, SiteSettings, **PriceList** |
 

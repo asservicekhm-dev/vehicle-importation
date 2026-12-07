@@ -23,7 +23,7 @@ Reuse the AS Service layout:
 - Section: eyebrow + title / titleAccent + description + optional image + form card.
 - Component: `ServiceBookingForm` (mode-aware UI). Booking section is a thin wrapper. Payload Form doc is still the submit target (`submissionKind: lead`).
 - Also usable from the Home contacts / callback sections and from `CMSLink type='form'` (modal) with the same pipeline.
-- Directions «Замовити» deep-links with `?service=<mode>#callback`.
+- Home CTAs and links can deep-link with `?service=<mode>#callback`.
 
 ### Service modes
 

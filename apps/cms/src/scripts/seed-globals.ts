@@ -112,15 +112,8 @@ async function main(): Promise<void> {
       {
         link: {
           type: 'custom',
-          label: 'Послуги',
-          // Home-rooted hashes so chrome works from /blog and service pages.
-          url: '/#services',
-        },
-      },
-      {
-        link: {
-          type: 'custom',
           label: 'Як ми працюємо',
+          // Home-rooted hashes so chrome works from /blog and other pages.
           url: '/#route',
         },
       },
@@ -164,22 +157,18 @@ async function main(): Promise<void> {
     navItems: [
       {
         id: navIds[0],
-        link: { type: 'custom', label: 'Services', url: '/#services' },
-      },
-      {
-        id: navIds[1],
         link: { type: 'custom', label: 'How we work', url: '/#route' },
       },
       {
-        id: navIds[2],
+        id: navIds[1],
         link: { type: 'custom', label: 'Pricing', url: '/#prices' },
       },
       {
-        id: navIds[3],
+        id: navIds[2],
         link: { type: 'custom', label: 'Blog', url: '/blog' },
       },
       {
-        id: navIds[4],
+        id: navIds[3],
         link: { type: 'custom', label: 'Contacts', url: '/#contacts' },
       },
     ],
@@ -198,7 +187,6 @@ async function main(): Promise<void> {
     copyrightText: 'Автопідбір «Autosearch» (c) 2026. Усі права захищено.',
     navItems: [
       { link: { type: 'custom', label: 'Автопідбір', url: '/' } },
-      { link: { type: 'custom', label: 'Послуги', url: '/#services' } },
       { link: { type: 'custom', label: 'Про нас', url: '/#about' } },
       { link: { type: 'custom', label: 'Блог', url: '/blog' } },
       { link: { type: 'custom', label: 'Контакти', url: '/#contacts' } },
@@ -216,10 +204,9 @@ async function main(): Promise<void> {
     copyrightText: 'Car search “Autosearch” (c) 2026. All rights reserved.',
     navItems: [
       { id: footerNavIds[0], link: { type: 'custom', label: 'Car search', url: '/' } },
-      { id: footerNavIds[1], link: { type: 'custom', label: 'Services', url: '/#services' } },
-      { id: footerNavIds[2], link: { type: 'custom', label: 'About', url: '/#about' } },
-      { id: footerNavIds[3], link: { type: 'custom', label: 'Blog', url: '/blog' } },
-      { id: footerNavIds[4], link: { type: 'custom', label: 'Contacts', url: '/#contacts' } },
+      { id: footerNavIds[1], link: { type: 'custom', label: 'About', url: '/#about' } },
+      { id: footerNavIds[2], link: { type: 'custom', label: 'Blog', url: '/blog' } },
+      { id: footerNavIds[3], link: { type: 'custom', label: 'Contacts', url: '/#contacts' } },
     ],
   });
 

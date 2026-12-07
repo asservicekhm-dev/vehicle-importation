@@ -24,11 +24,6 @@ type MarketingMedia = {
   about2: string;
   about3: string;
   about4: string;
-  svcTurnkey: string;
-  svcInspection: string;
-  svcExpert: string;
-  svcDiagnostics: string;
-  svcTravel: string;
   bookingPitch: string;
   bookingCallback: string;
   review1: string;
@@ -96,37 +91,6 @@ async function seedMarketingMedia(payload: Payload): Promise<MarketingMedia> {
     altEn: 'Sourced car on location',
   });
 
-  const svcTurnkey = await upsertMediaByFilename(payload, {
-    filePath: path.join(marketingDir, 'services/turnkey.webp'),
-    filename: 'service-turnkey.webp',
-    altUa: 'Підбір авто під ключ',
-    altEn: 'Turnkey car search',
-  });
-  const svcInspection = await upsertMediaByFilename(payload, {
-    filePath: path.join(marketingDir, 'services/inspection.webp'),
-    filename: 'service-inspection.webp',
-    altUa: 'Перевірка авто',
-    altEn: 'Vehicle inspection',
-  });
-  const svcExpert = await upsertMediaByFilename(payload, {
-    filePath: path.join(marketingDir, 'services/expert.webp'),
-    filename: 'service-expert.webp',
-    altUa: 'Експерт на день',
-    altEn: 'Expert for a day',
-  });
-  const svcDiagnostics = await upsertMediaByFilename(payload, {
-    filePath: path.join(marketingDir, 'services/diagnostics.webp'),
-    filename: 'service-diagnostics.webp',
-    altUa: 'Компʼютерна діагностика',
-    altEn: 'Computer diagnostics',
-  });
-  const svcTravel = await upsertMediaByFilename(payload, {
-    filePath: path.join(marketingDir, 'services/travel.webp'),
-    filename: 'service-travel.webp',
-    altUa: 'Виїзд в інші міста',
-    altEn: 'Travel to other cities',
-  });
-
   const bookingPitch = await upsertMediaByFilename(payload, {
     filePath: path.join(marketingDir, 'booking/pitch.webp'),
     filename: 'booking-pitch.webp',
@@ -159,11 +123,6 @@ async function seedMarketingMedia(payload: Payload): Promise<MarketingMedia> {
     about2,
     about3,
     about4,
-    svcTurnkey,
-    svcInspection,
-    svcExpert,
-    svcDiagnostics,
-    svcTravel,
     bookingPitch,
     bookingCallback,
     review1: reviewAvatars[0]!,
@@ -390,50 +349,6 @@ function buildHomeLayoutUa(formId: string, media: MarketingMedia) {
           iconKey: 'globe' as const,
           title: 'Експерт у Кореї',
           body: 'Для авто з Кореї — виїзд експерта до авто та фото-відео звіт.',
-        },
-      ],
-    },
-    {
-      blockType: 'directions-block' as const,
-      blockName: 'services',
-      eyebrow: 'Що ми робимо',
-      title: 'Послуги',
-      titleAccent: 'автопідбору',
-      featured: {
-        title: 'Підбір авто під ключ',
-        body: 'Шукаємо авто під ваш запит і ведемо процес до кінця: поїздки в інші міста, авторинки, реєстрація в сервісному центрі МВС і передача вам.',
-        cta: customLink('Замовити', '#callback'),
-        secondaryCta: customLink('Детальніше', '/services/pid-kliuch'),
-        image: media.svcTurnkey,
-      },
-      items: [
-        {
-          title: 'Перевірка авто перед покупкою',
-          scope: 'Одне авто, яке ви обрали — пробіг, ДТП, ЛКП, ходова, документи.',
-          link: customLink('Замовити', '?service=consultation#callback'),
-          secondaryLink: customLink('Детальніше', '/services/perevirka'),
-          image: media.svcInspection,
-        },
-        {
-          title: 'Експерт на день',
-          scope: 'З 9:00 до 18:00 оглядаємо орієнтовно 5–8 авто разом з вами.',
-          link: customLink('Замовити', '?service=consultation#callback'),
-          secondaryLink: customLink('Детальніше', '/services/ekspert-na-den'),
-          image: media.svcExpert,
-        },
-        {
-          title: "Комп'ютерна діагностика",
-          scope: 'Зчитування кодів ЕБУ та даних авто для точної оцінки стану.',
-          link: customLink('Замовити', '?service=consultation#callback'),
-          secondaryLink: customLink('Детальніше', '/services/diagnostyka'),
-          image: media.svcDiagnostics,
-        },
-        {
-          title: 'Виїзд в інші міста',
-          scope: 'Огляд, купівля та організація доставки авто до вас.',
-          link: customLink('Замовити', '?service=consultation#callback'),
-          secondaryLink: customLink('Детальніше', '/services/vyizd'),
-          image: media.svcTravel,
         },
       ],
     },
@@ -744,51 +659,6 @@ function buildHomeLayoutEn(
     },
     {
       id: idAt(4),
-      blockType: 'directions-block' as const,
-      blockName: 'services',
-      eyebrow: 'What we do',
-      title: 'Car search',
-      titleAccent: 'services',
-      featured: {
-        title: 'Turnkey car search',
-        body: 'We search from your preferences and support the full process: trips to other cities, car markets, registration at the MVS service centre, and handover.',
-        cta: customLink('Order', '#callback'),
-        secondaryCta: customLink('Learn more', '/services/pid-kliuch'),
-        image: media.svcTurnkey,
-      },
-      items: [
-        {
-          title: 'Pre-purchase vehicle inspection',
-          scope: 'One vehicle you chose — mileage, accidents, paint, chassis, documents.',
-          link: customLink('Order', '?service=consultation#callback'),
-          secondaryLink: customLink('Learn more', '/services/perevirka'),
-          image: media.svcInspection,
-        },
-        {
-          title: 'Expert for a day',
-          scope: 'From 9:00 to 18:00 we inspect about 5–8 vehicles with you.',
-          link: customLink('Order', '?service=consultation#callback'),
-          secondaryLink: customLink('Learn more', '/services/ekspert-na-den'),
-          image: media.svcExpert,
-        },
-        {
-          title: 'Computer diagnostics',
-          scope: 'ECU error codes and vehicle data for an accurate condition read.',
-          link: customLink('Order', '?service=consultation#callback'),
-          secondaryLink: customLink('Learn more', '/services/diagnostyka'),
-          image: media.svcDiagnostics,
-        },
-        {
-          title: 'Travel to other cities',
-          scope: 'Inspect, buy, and arrange delivery of the car to you.',
-          link: customLink('Order', '?service=consultation#callback'),
-          secondaryLink: customLink('Learn more', '/services/vyizd'),
-          image: media.svcTravel,
-        },
-      ],
-    },
-    {
-      id: idAt(5),
       blockType: 'comparison-block' as const,
       blockName: 'comparison',
       eyebrow: 'Comparison',
@@ -815,14 +685,14 @@ function buildHomeLayoutEn(
       },
     },
     {
-      id: idAt(6),
+      id: idAt(5),
       blockType: 'price-list-block' as const,
       blockName: 'prices',
       addonsHeading: 'Additional',
       fromPrefix: 'From',
     },
     {
-      id: idAt(7),
+      id: idAt(6),
       blockType: 'inspection-checklist-block' as const,
       blockName: 'inspection',
       title: 'What an inspection covers',
@@ -841,7 +711,7 @@ function buildHomeLayoutEn(
       ],
     },
     {
-      id: idAt(8),
+      id: idAt(7),
       blockType: 'turnkey-route-block' as const,
       blockName: 'route',
       title: 'How turnkey works',
@@ -872,7 +742,7 @@ function buildHomeLayoutEn(
       ],
     },
     {
-      id: idAt(9),
+      id: idAt(8),
       blockType: 'ukraine-coverage-block' as const,
       blockName: 'coverage',
       eyebrow: 'Coverage',
@@ -896,7 +766,7 @@ function buildHomeLayoutEn(
       cta: customLink('Leave a request', '#callback'),
     },
     {
-      id: idAt(10),
+      id: idAt(9),
       blockType: 'testimonials-block' as const,
       blockName: 'testimonials',
       eyebrow: 'Client reviews',
@@ -955,7 +825,7 @@ function buildHomeLayoutEn(
       ],
     },
     {
-      id: idAt(11),
+      id: idAt(10),
       blockType: 'service-faq-block' as const,
       blockName: 'faq',
       title: 'FAQ',
@@ -978,7 +848,7 @@ function buildHomeLayoutEn(
       contactText: 'Call us or leave a request below — we reply during business hours.',
     },
     {
-      id: idAt(12),
+      id: idAt(11),
       blockType: 'booking-form-block' as const,
       blockName: 'callback',
       variant: 'callback' as const,

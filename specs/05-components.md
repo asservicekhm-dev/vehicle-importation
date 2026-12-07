@@ -64,7 +64,6 @@ Paths relative to `apps/web/src/`. Tokens: “Legacy” = dark/orange Wayon; “
 | `about-intro-block` | AboutIntro | **Keep** | About dealership + stats |
 | `popular-services-block` | PopularServices | **Adapt** | Featured departments / services; i18n “Детальніше” |
 | `services-catalog-block` | ServicesCatalog | **Adapt** | Client filter for service tiles (no inventory) |
-| `directions-block` | Directions | **Adapt** | Five services: featured turnkey panel + four scope rows (inspection, expert-for-a-day, diagnostics, travel) |
 | `inspection-checklist-block` | InspectionChecklist | **Add** | Contents of pre-purchase inspection (mileage, crash, paint, chassis, documents) |
 | `turnkey-route-block` | TurnkeyRoute | **Add** | Signature sequence: Budget → Search → Check → Buy → Shipping → Customs → MVS registration → Handover; origin-aware mid steps |
 | `price-list` (global-driven section) | PriceList | **Add** | Three regional sheets from the `price-list` global; not a duplicated block |
@@ -75,12 +74,6 @@ Paths relative to `apps/web/src/`. Tokens: “Legacy” = dark/orange Wayon; “
 | `reviews-block` | Reviews | **Keep** | Ratings |
 | `service-faq-block` | ServiceFaq | **Keep** | FAQ |
 | `booking-form-block` | BookingForm | **Keep** | Lead form → Payload inbox ([09-booking-and-leads.md](./09-booking-and-leads.md)); early pitch + bottom callback on Home |
-| `service-hero-block` | ServiceHero | **Adapt** | Service landing hero |
-| `service-info-block` | ServiceInfo | **Adapt** | Service summary + CTAs |
-| `service-feature-cards-block` | ServiceFeatureCards | **Adapt** | Service features |
-| `service-benefits-block` | ServiceBenefits | **Keep** | Why us |
-| `service-gallery-block` | ServiceGallery | **Keep** | Service / showroom media; optional lightbox |
-| `related-services-block` | RelatedServices | **Keep** | Related service cards |
 | `car-brands-block` | CarBrands | **Keep** | Marketing brand logo marquee (CMS media) |
 | `team-block` | TeamBlock | **Keep** | Sales team |
 | `video-banner-block` | VideoBlock | **Keep** | Showroom video |
@@ -141,5 +134,5 @@ Paths relative to `apps/web/src/`. Tokens: “Legacy” = dark/orange Wayon; “
 
 1. Tokens + ThemeToggle + Header/Footer restyle.
 2. Shared `Button`, `Input`, `Container`, CMS glue.
-3. AutoHero (origins), Directions (five services), PriceList, InspectionChecklist, TurnkeyRoute, ServiceFaq, BookingForm, Testimonials.
+3. AutoHero (origins), PriceList, InspectionChecklist, TurnkeyRoute, ServiceFaq, BookingForm, Testimonials.
 4. Drop all legacy/gamification components at scaffold time.

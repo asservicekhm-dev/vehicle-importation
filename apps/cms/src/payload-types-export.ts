@@ -233,7 +233,6 @@ export interface Page {
             blockType: 'dummy-section';
           }
         | AutoHeroBlockFields
-        | DirectionsBlockFields
         | PriceListBlockFields
         | InspectionChecklistBlockFields
         | TurnkeyRouteBlockFields
@@ -246,11 +245,6 @@ export interface Page {
         | UkraineCoverageBlockFields
         | CarBrandsBlockFields
         | PageBreadcrumbsBlockFields
-        | ServiceHeroBlockFields
-        | ServiceInfoBlockFields
-        | ServiceFeatureCardsBlockFields
-        | ServiceBenefitsBlockFields
-        | RelatedServicesBlockFields
       )[]
     | null;
   /**
@@ -430,94 +424,6 @@ export interface Form {
     | null;
   updatedAt: string;
   createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "DirectionsBlockFields".
- */
-export interface DirectionsBlockFields {
-  eyebrow?: string | null;
-  title: string;
-  /**
-   * Second heading line in primary blue (AS Service pattern).
-   */
-  titleAccent?: string | null;
-  featured: {
-    title: string;
-    body?: string | null;
-    cta?: {
-      type?: ('reference' | 'custom' | 'anchor' | 'form') | null;
-      newTab?: boolean | null;
-      label?: string | null;
-      reference?: {
-        relationTo: 'pages';
-        value: string | Page;
-      } | null;
-      url?: string | null;
-      form?: (string | null) | Form;
-      /**
-       * HTML id without #. Appended as URL hash for internal/custom links; required for anchor type when label is set.
-       */
-      hash?: string | null;
-    };
-    secondaryCta?: {
-      type?: ('reference' | 'custom' | 'anchor' | 'form') | null;
-      newTab?: boolean | null;
-      label?: string | null;
-      reference?: {
-        relationTo: 'pages';
-        value: string | Page;
-      } | null;
-      url?: string | null;
-      form?: (string | null) | Form;
-      /**
-       * HTML id without #. Appended as URL hash for internal/custom links; required for anchor type when label is set.
-       */
-      hash?: string | null;
-    };
-    image?: (string | null) | Media;
-  };
-  items?:
-    | {
-        title: string;
-        scope?: string | null;
-        link?: {
-          type?: ('reference' | 'custom' | 'anchor' | 'form') | null;
-          newTab?: boolean | null;
-          label?: string | null;
-          reference?: {
-            relationTo: 'pages';
-            value: string | Page;
-          } | null;
-          url?: string | null;
-          form?: (string | null) | Form;
-          /**
-           * HTML id without #. Appended as URL hash for internal/custom links; required for anchor type when label is set.
-           */
-          hash?: string | null;
-        };
-        secondaryLink?: {
-          type?: ('reference' | 'custom' | 'anchor' | 'form') | null;
-          newTab?: boolean | null;
-          label?: string | null;
-          reference?: {
-            relationTo: 'pages';
-            value: string | Page;
-          } | null;
-          url?: string | null;
-          form?: (string | null) | Form;
-          /**
-           * HTML id without #. Appended as URL hash for internal/custom links; required for anchor type when label is set.
-           */
-          hash?: string | null;
-        };
-        image?: (string | null) | Media;
-        id?: string | null;
-      }[]
-    | null;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'directions-block';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -861,126 +767,6 @@ export interface PageBreadcrumbsBlockFields {
   id?: string | null;
   blockName?: string | null;
   blockType: 'page-breadcrumbs-block';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "ServiceHeroBlockFields".
- */
-export interface ServiceHeroBlockFields {
-  eyebrow?: string | null;
-  title: string;
-  description?: string | null;
-  image?: (string | null) | Media;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'service-hero-block';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "ServiceInfoBlockFields".
- */
-export interface ServiceInfoBlockFields {
-  title?: string | null;
-  body?: string | null;
-  primaryCta?: {
-    type?: ('reference' | 'custom' | 'anchor' | 'form') | null;
-    newTab?: boolean | null;
-    label?: string | null;
-    reference?: {
-      relationTo: 'pages';
-      value: string | Page;
-    } | null;
-    url?: string | null;
-    form?: (string | null) | Form;
-    /**
-     * HTML id without #. Appended as URL hash for internal/custom links; required for anchor type when label is set.
-     */
-    hash?: string | null;
-  };
-  secondaryCta?: {
-    type?: ('reference' | 'custom' | 'anchor' | 'form') | null;
-    newTab?: boolean | null;
-    label?: string | null;
-    reference?: {
-      relationTo: 'pages';
-      value: string | Page;
-    } | null;
-    url?: string | null;
-    form?: (string | null) | Form;
-    /**
-     * HTML id without #. Appended as URL hash for internal/custom links; required for anchor type when label is set.
-     */
-    hash?: string | null;
-  };
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'service-info-block';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "ServiceFeatureCardsBlockFields".
- */
-export interface ServiceFeatureCardsBlockFields {
-  title?: string | null;
-  items?:
-    | {
-        title: string;
-        body?: string | null;
-        id?: string | null;
-      }[]
-    | null;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'service-feature-cards-block';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "ServiceBenefitsBlockFields".
- */
-export interface ServiceBenefitsBlockFields {
-  title?: string | null;
-  items?:
-    | {
-        title: string;
-        body?: string | null;
-        id?: string | null;
-      }[]
-    | null;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'service-benefits-block';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "RelatedServicesBlockFields".
- */
-export interface RelatedServicesBlockFields {
-  title?: string | null;
-  items?:
-    | {
-        title: string;
-        body?: string | null;
-        link?: {
-          type?: ('reference' | 'custom' | 'anchor' | 'form') | null;
-          newTab?: boolean | null;
-          label?: string | null;
-          reference?: {
-            relationTo: 'pages';
-            value: string | Page;
-          } | null;
-          url?: string | null;
-          form?: (string | null) | Form;
-          /**
-           * HTML id without #. Appended as URL hash for internal/custom links; required for anchor type when label is set.
-           */
-          hash?: string | null;
-        };
-        id?: string | null;
-      }[]
-    | null;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'related-services-block';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1366,7 +1152,6 @@ export interface PagesSelect<T extends boolean = true> {
               blockName?: T;
             };
         'auto-hero-block'?: T | AutoHeroBlockFieldsSelect<T>;
-        'directions-block'?: T | DirectionsBlockFieldsSelect<T>;
         'price-list-block'?: T | PriceListBlockFieldsSelect<T>;
         'inspection-checklist-block'?: T | InspectionChecklistBlockFieldsSelect<T>;
         'turnkey-route-block'?: T | TurnkeyRouteBlockFieldsSelect<T>;
@@ -1379,11 +1164,6 @@ export interface PagesSelect<T extends boolean = true> {
         'ukraine-coverage-block'?: T | UkraineCoverageBlockFieldsSelect<T>;
         'car-brands-block'?: T | CarBrandsBlockFieldsSelect<T>;
         'page-breadcrumbs-block'?: T | PageBreadcrumbsBlockFieldsSelect<T>;
-        'service-hero-block'?: T | ServiceHeroBlockFieldsSelect<T>;
-        'service-info-block'?: T | ServiceInfoBlockFieldsSelect<T>;
-        'service-feature-cards-block'?: T | ServiceFeatureCardsBlockFieldsSelect<T>;
-        'service-benefits-block'?: T | ServiceBenefitsBlockFieldsSelect<T>;
-        'related-services-block'?: T | RelatedServicesBlockFieldsSelect<T>;
       };
   blogReadMoreLabel?: T;
   meta?:
@@ -1438,76 +1218,6 @@ export interface AutoHeroBlockFieldsSelect<T extends boolean = true> {
         label?: T;
         term?: T;
         check?: T;
-        image?: T;
-        id?: T;
-      };
-  id?: T;
-  blockName?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "DirectionsBlockFields_select".
- */
-export interface DirectionsBlockFieldsSelect<T extends boolean = true> {
-  eyebrow?: T;
-  title?: T;
-  titleAccent?: T;
-  featured?:
-    | T
-    | {
-        title?: T;
-        body?: T;
-        cta?:
-          | T
-          | {
-              type?: T;
-              newTab?: T;
-              label?: T;
-              reference?: T;
-              url?: T;
-              form?: T;
-              hash?: T;
-            };
-        secondaryCta?:
-          | T
-          | {
-              type?: T;
-              newTab?: T;
-              label?: T;
-              reference?: T;
-              url?: T;
-              form?: T;
-              hash?: T;
-            };
-        image?: T;
-      };
-  items?:
-    | T
-    | {
-        title?: T;
-        scope?: T;
-        link?:
-          | T
-          | {
-              type?: T;
-              newTab?: T;
-              label?: T;
-              reference?: T;
-              url?: T;
-              form?: T;
-              hash?: T;
-            };
-        secondaryLink?:
-          | T
-          | {
-              type?: T;
-              newTab?: T;
-              label?: T;
-              reference?: T;
-              url?: T;
-              form?: T;
-              hash?: T;
-            };
         image?: T;
         id?: T;
       };
@@ -1787,109 +1497,6 @@ export interface PageBreadcrumbsBlockFieldsSelect<T extends boolean = true> {
     | {
         label?: T;
         url?: T;
-        id?: T;
-      };
-  id?: T;
-  blockName?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "ServiceHeroBlockFields_select".
- */
-export interface ServiceHeroBlockFieldsSelect<T extends boolean = true> {
-  eyebrow?: T;
-  title?: T;
-  description?: T;
-  image?: T;
-  id?: T;
-  blockName?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "ServiceInfoBlockFields_select".
- */
-export interface ServiceInfoBlockFieldsSelect<T extends boolean = true> {
-  title?: T;
-  body?: T;
-  primaryCta?:
-    | T
-    | {
-        type?: T;
-        newTab?: T;
-        label?: T;
-        reference?: T;
-        url?: T;
-        form?: T;
-        hash?: T;
-      };
-  secondaryCta?:
-    | T
-    | {
-        type?: T;
-        newTab?: T;
-        label?: T;
-        reference?: T;
-        url?: T;
-        form?: T;
-        hash?: T;
-      };
-  id?: T;
-  blockName?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "ServiceFeatureCardsBlockFields_select".
- */
-export interface ServiceFeatureCardsBlockFieldsSelect<T extends boolean = true> {
-  title?: T;
-  items?:
-    | T
-    | {
-        title?: T;
-        body?: T;
-        id?: T;
-      };
-  id?: T;
-  blockName?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "ServiceBenefitsBlockFields_select".
- */
-export interface ServiceBenefitsBlockFieldsSelect<T extends boolean = true> {
-  title?: T;
-  items?:
-    | T
-    | {
-        title?: T;
-        body?: T;
-        id?: T;
-      };
-  id?: T;
-  blockName?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "RelatedServicesBlockFields_select".
- */
-export interface RelatedServicesBlockFieldsSelect<T extends boolean = true> {
-  title?: T;
-  items?:
-    | T
-    | {
-        title?: T;
-        body?: T;
-        link?:
-          | T
-          | {
-              type?: T;
-              newTab?: T;
-              label?: T;
-              reference?: T;
-              url?: T;
-              form?: T;
-              hash?: T;
-            };
         id?: T;
       };
   id?: T;

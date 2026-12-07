@@ -49,12 +49,12 @@ Ordered milestones to stand up the Autosearch repo from this spec. Each mileston
 
 ## Milestone 5 — Secondary IA
 
-- Blog (port) + Services landings (`/services/{perevirka,pid-kliuch,ekspert-na-den,diagnostyka,vyizd}`).
+- Blog (port). Former service landings removed; `seed:services` deletes those pages and 301s `/services/*` → `/`.
 - **Not in M5:** separate About / Contacts pages. Primary chrome keeps Home section anchors (`#about`, `#contacts`, etc.) — same as current header seed; do not add `/about` or `/contacts` routes for v1.
 - Partners / promotions optional.
 - SEO polish, robots, GTM with consent (no default container id).
 
-**Shipped:** nested `[...slug]` Pages; five service seeds + service-* blocks; Directions primary Order / secondary Learn more; `blog` + categories + authors; `/blog` + `/blog/[slug]`; `robots.ts` + `sitemap.ts`; GTM + Cookies (empty id = off).
+**Shipped:** nested `[...slug]` Pages; `blog` + categories + authors; `/blog` + `/blog/[slug]`; `robots.ts` + `sitemap.ts`; GTM + Cookies (empty id = off). Service landings later removed (local Autosearch Service offerings).
 
 ## Milestone 6 — Infra harden
 

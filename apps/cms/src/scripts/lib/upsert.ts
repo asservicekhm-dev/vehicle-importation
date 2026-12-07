@@ -69,6 +69,56 @@ export async function upsertPageBySlug(
   return { id: doc.id };
 }
 
+/** Delete a page by nested or legacy-flat slug. No-op when missing. */
+export async function deletePageBySlug(payload: Payload, slug: string): Promise<boolean> {
+  const id = await findPageIdBySlug(payload, slug);
+  if (!id) return false;
+  await payload.delete({
+    collection: 'pages',
+    id,
+    context: skip,
+  });
+  return true;
+}
+
+/** Upsert a CMS redirect (`from` → custom `to` URL). Idempotent by `from`. */
+export async function upsertRedirect(
+  payload: Payload,
+  args: { from: string; to: string; type?: '301' | '302' },
+): Promise<void> {
+  const existing = await payload.find({
+    collection: 'redirects',
+    where: { from: { equals: args.from } },
+    limit: 1,
+    depth: 0,
+  });
+
+  const data = {
+    from: args.from,
+    type: args.type ?? ('301' as const),
+    to: {
+      type: 'custom' as const,
+      url: args.to,
+    },
+  };
+
+  if (existing.docs[0]?.id) {
+    await payload.update({
+      collection: 'redirects',
+      id: existing.docs[0].id,
+      data,
+      context: skip,
+    });
+    return;
+  }
+
+  await payload.create({
+    collection: 'redirects',
+    data,
+    context: skip,
+  });
+}
+
 export function updateGlobalLocale(
   payload: Payload,
   slug: 'header' | 'footer' | 'contacts' | 'site-settings' | 'price-list',
