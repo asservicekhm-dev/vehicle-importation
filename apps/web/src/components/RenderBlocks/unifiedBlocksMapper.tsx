@@ -8,6 +8,7 @@ import { InspectionChecklist } from '@/components/InspectionChecklist';
 import { PageBreadcrumbs } from '@/components/PageBreadcrumbs';
 import { PriceListSection } from '@/components/PriceListSection';
 import { ServiceFaq } from '@/components/ServiceFaq';
+import { SuccessCases } from '@/components/SuccessCases';
 import { TestimonialsDeferred } from '@/components/Testimonials/TestimonialsDeferred';
 import { TurnkeyRouteDeferred } from '@/components/TurnkeyRoute/TurnkeyRouteDeferred';
 import { UkraineCoverage } from '@/components/UkraineCoverage';
@@ -26,6 +27,7 @@ export const unifiedBlocksMapper = {
   'booking-form-block': (block) => <BookingFormDeferred {...block} />,
   'about-intro-block': (block) => <AboutIntroDeferred {...block} />,
   'why-choose-us-block': (block) => <WhyChooseUs {...block} />,
+  'success-cases-block': (block) => <SuccessCases {...block} />,
   'comparison-block': (block) => <Comparison {...block} />,
   'ukraine-coverage-block': (block) => <UkraineCoverage {...block} />,
   'car-brands-block': (block) => <CarBrands {...block} />,

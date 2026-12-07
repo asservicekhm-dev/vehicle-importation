@@ -1,0 +1,254 @@
+.overlay {
+  position: fixed;
+  z-index: 60;
+  inset: 0;
+  background-color: color-mix(in srgb, var(--color-bg) 78%, transparent);
+  backdrop-filter: blur(12px);
+}
+
+.content {
+  display: flex;
+  position: fixed;
+  justify-content: center;
+  align-items: center;
+  z-index: 70;
+  inset: 0;
+  outline: none;
+  padding: var(--space-2);
+  overflow: hidden;
+
+  @include tablet {
+    padding: var(--space-4);
+  }
+}
+
+.stage {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: min(1600px, 100%);
+  /* Fill the padded content box so toolbar + frame + dots always fit. */
+  height: 100%;
+  max-height: 100%;
+  min-height: 0;
+}
+
+.toolbar {
+  display: flex;
+  flex: 0 0 auto;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-4);
+  padding-inline: var(--space-1);
+}
+
+.caption {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: 0;
+  min-width: 0;
+}
+
+.captionTitle {
+  color: var(--color-text);
+  font-weight: 700;
+  font-size: var(--text-lg);
+  font-family: var(--font-heading);
+}
+
+.captionCount {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.captionHint {
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+}
+
+.close {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  cursor: pointer;
+  margin: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface-1);
+  width: 2.75rem;
+  height: 2.75rem;
+  color: var(--color-text);
+  font-size: 1.5rem;
+  line-height: 1;
+  appearance: none;
+
+  &:hover {
+    border-color: var(--color-border-strong);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+}
+
+.viewer {
+  display: grid;
+  position: relative;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 0;
+  flex: 1 1 auto;
+}
+
+.frame {
+  position: relative;
+  align-self: stretch;
+  border-radius: var(--radius-md);
+  background-color: color-mix(in srgb, var(--color-surface-2) 55%, transparent);
+  width: 100%;
+  min-height: 0;
+  overflow: hidden;
+  touch-action: none;
+}
+
+.swiper {
+  width: 100%;
+  height: 100%;
+}
+
+.slide {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.zoomFrame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  cursor: zoom-in;
+  transform-origin: center center;
+  will-change: transform;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  user-select: none;
+  touch-action: none;
+}
+
+.zoomFrameZoomed {
+  cursor: grab;
+}
+
+.zoomFrameDragging {
+  cursor: grabbing;
+  transition: none;
+}
+
+/* Fill the stage; never crop — Next `fill` + contain scales up to the frame. */
+.image {
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.nav {
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  margin: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface-1);
+  width: 2.75rem;
+  height: 2.75rem;
+  color: var(--color-text);
+  appearance: none;
+  transition: color 0.18s ease;
+
+  &:hover:not(:disabled) {
+    color: var(--color-accent);
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+}
+
+.navPrev,
+.navNext {
+  position: relative;
+  z-index: 1;
+}
+
+.indicators {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.45rem;
+  padding-block: var(--space-1);
+}
+
+.indicator {
+  cursor: pointer;
+  margin: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background-color: color-mix(in srgb, var(--color-text-muted) 45%, transparent);
+  width: 0.55rem;
+  height: 0.55rem;
+  padding: 0;
+  appearance: none;
+  transition:
+    background-color 0.18s ease,
+    transform 0.18s ease;
+
+  &:hover:not(:disabled) {
+    background-color: var(--color-text-muted);
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+}
+
+.indicatorActive {
+  background-color: var(--color-accent);
+  transform: scale(1.25);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav,
+  .indicator,
+  .zoomFrame {
+    transition: none;
+  }
+}

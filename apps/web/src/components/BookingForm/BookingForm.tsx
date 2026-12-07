@@ -22,8 +22,6 @@ function readServiceParam(raw: string | null): BookingServiceMode | undefined {
 
 function BookingFormInner(props: Props) {
   const {
-    id,
-    blockName,
     variant: variantProp,
     eyebrow,
     note,
@@ -48,12 +46,12 @@ function BookingFormInner(props: Props) {
   const body = description?.trim();
   const aside = note?.trim();
   const media = image && typeof image === 'object' ? (image as Media) : null;
-  const sectionId = (blockName || id || (isPitch ? 'pitch' : 'callback')).toString();
+  // Hash id lives on LazyMount wrapper (BookingFormDeferred) so shell → real
+  // swap does not drop the target mid-scroll.
 
   return (
     <section
       className={clsx(styles.section, isPitch ? styles.sectionPitch : styles.sectionCallback)}
-      id={sectionId}
       data-variant={variant}
     >
       <Container>

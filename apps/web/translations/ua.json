@@ -63,6 +63,35 @@
     "prev": "Попередній відгук",
     "next": "Наступний відгук"
   },
+  "SuccessCases": {
+    "prev": "Попередні авто",
+    "next": "Наступні авто",
+    "prevPhoto": "Попереднє фото",
+    "nextPhoto": "Наступне фото",
+    "goToPhoto": "Перейти до фото {n}",
+    "photoIndicators": "Фото в галереї",
+    "openPhoto": "Відкрити фото {n}: {title}",
+    "zoomPhoto": "Збільшити фото: {title}",
+    "lightboxTitle": "Галерея: {title}",
+    "photoOf": "{n} з {total}",
+    "zoomHint": "Подвійний клік або коліщатко — збільшити ділянку",
+    "closeLightbox": "Закрити",
+    "delivered": "Доставлено клієнту",
+    "viewPhotos": "Переглянути фото",
+    "specYear": "Рік випуску",
+    "specEngine": "Двигун",
+    "specMileage": "Пробіг",
+    "specTransmission": "КПП",
+    "ctaTitle": "Наступне авто може бути вашим.",
+    "ctaBody": "Розкажіть, який автомобіль шукаєте, а ми допоможемо з підбором та доставкою в Україну.",
+    "ctaButton": "Підібрати авто →",
+    "origin": {
+      "usa": "США → Україна",
+      "europe": "Європа → Україна",
+      "korea": "Корея → Україна"
+    }
+  },
+
   "UkraineCoverage": {
     "route": "Маршрут",
     "mapTitle": "Офіс на карті"

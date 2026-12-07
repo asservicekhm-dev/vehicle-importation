@@ -1,3 +1,4 @@
+import fs from 'fs/promises';
 import path from 'path';
 import { getPayload, type Payload } from 'payload';
 import { fileURLToPath } from 'url';
@@ -15,6 +16,13 @@ const marketingDir = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
   '../seed-assets/marketing',
 );
+
+type CaseGallery = {
+  renault: string[];
+  honda: string[];
+  audi: string[];
+  kia: string[];
+};
 
 type MarketingMedia = {
   heroUsa: string;
@@ -34,6 +42,7 @@ type MarketingMedia = {
   review6: string;
   review7: string;
   review8: string;
+  cases: CaseGallery;
 };
 
 function customLink(label: string, url: string) {
@@ -115,6 +124,8 @@ async function seedMarketingMedia(payload: Payload): Promise<MarketingMedia> {
     ),
   );
 
+  const cases = await seedCaseGalleries(payload);
+
   return {
     heroUsa,
     heroEurope,
@@ -133,7 +144,49 @@ async function seedMarketingMedia(payload: Payload): Promise<MarketingMedia> {
     review6: reviewAvatars[5]!,
     review7: reviewAvatars[6]!,
     review8: reviewAvatars[7]!,
+    cases,
   };
+}
+
+async function seedCaseGallery(
+  payload: Payload,
+  folder: string,
+  slug: string,
+  altUa: string,
+  altEn: string,
+): Promise<string[]> {
+  const dir = path.join(marketingDir, 'cases', folder);
+  const files = (await fs.readdir(dir))
+    .filter((name) => name.endsWith('.webp'))
+    .sort();
+  const ids: string[] = [];
+  for (const file of files) {
+    const n = path.basename(file, '.webp');
+    ids.push(
+      await upsertMediaByFilename(payload, {
+        filePath: path.join(dir, file),
+        filename: `case-${slug}-b-${n}.webp`,
+        altUa: `${altUa} — фото ${n}`,
+        altEn: `${altEn} — photo ${n}`,
+      }),
+    );
+  }
+  return ids;
+}
+
+async function seedCaseGalleries(payload: Payload): Promise<CaseGallery> {
+  payload.logger.info('Seeding success-case galleries…');
+  const [renault, honda, audi, kia] = await Promise.all([
+    seedCaseGallery(payload, 'renault-master-2016', 'renault-master-2016', 'Renault Master', 'Renault Master'),
+    seedCaseGallery(payload, 'honda-crv-2015', 'honda-crv-2015', 'Honda CR-V', 'Honda CR-V'),
+    seedCaseGallery(payload, 'audi-q5-2019', 'audi-q5-2019', 'Audi Q5', 'Audi Q5'),
+    seedCaseGallery(payload, 'kia-carnival-2017', 'kia-carnival-2017', 'Kia Carnival', 'Kia Carnival'),
+  ]);
+  return { renault, honda, audi, kia };
+}
+
+function galleryImages(ids: string[]) {
+  return ids.map((image) => ({ image }));
 }
 
 async function upsertBookingForm(payload: Payload): Promise<string> {
@@ -313,7 +366,7 @@ function buildHomeLayoutUa(formId: string, media: MarketingMedia) {
       titleAccent: 'Autosearch',
       description:
         'Autosearch допомагає знайти й привезти авто зі США, Європи та Кореї — з перевіркою, прозорим кошторисом і супроводом до реєстрації в сервісному центрі МВС.',
-      cta: customLink('Дізнатись більше', '#services'),
+      cta: customLink('Дізнатись більше', '#cases'),
       stats: [
         { value: '5+', label: 'років\nдосвіду', image: media.about1 },
         { value: '3', label: 'ринки\nімпорту' },
@@ -349,6 +402,49 @@ function buildHomeLayoutUa(formId: string, media: MarketingMedia) {
           iconKey: 'globe' as const,
           title: 'Експерт у Кореї',
           body: 'Для авто з Кореї — виїзд експерта до авто та фото-відео звіт.',
+        },
+      ],
+    },
+    {
+      blockType: 'success-cases-block' as const,
+      blockName: 'cases',
+      eyebrow: 'Наша робота',
+      title: 'Авто, які ми',
+      titleAccent: 'вже привезли',
+      intro:
+        'Реальні автомобілі наших клієнтів — від пошуку та перевірки до доставки й реєстрації в Україні.',
+      cases: [
+        {
+          title: 'Honda CR-V',
+          origin: 'usa' as const,
+          year: '2015',
+          engine: '2.4 бензин',
+          transmission: 'АКПП',
+          images: galleryImages(media.cases.honda),
+        },
+        {
+          title: 'Audi Q5',
+          origin: 'usa' as const,
+          year: '2019',
+          engine: '2.0 бензин',
+          mileage: '80 000 км',
+          images: galleryImages(media.cases.audi),
+        },
+        {
+          title: 'Kia Carnival',
+          origin: 'korea' as const,
+          year: '2017',
+          engine: '2.2 дизель',
+          mileage: '150 000 км',
+          images: galleryImages(media.cases.kia),
+        },
+        {
+          title: 'Renault Master',
+          origin: 'europe' as const,
+          year: '2016',
+          engine: '2.2 дизель',
+          mileage: '180 000 км',
+          images: galleryImages(media.cases.renault),
         },
       ],
     },
@@ -617,7 +713,7 @@ function buildHomeLayoutEn(
       titleAccent: 'Autosearch',
       description:
         'Autosearch helps find and import cars from the USA, Europe and Korea — with inspection, a clear estimate, and support through MVS registration.',
-      cta: customLink('Learn more', '#services'),
+      cta: customLink('Learn more', '#cases'),
       stats: [
         { value: '5+', label: 'years of\nexperience', image: media.about1 },
         { value: '3', label: 'import\nmarkets' },
@@ -659,6 +755,50 @@ function buildHomeLayoutEn(
     },
     {
       id: idAt(4),
+      blockType: 'success-cases-block' as const,
+      blockName: 'cases',
+      eyebrow: 'Our work',
+      title: 'Cars we have',
+      titleAccent: 'already delivered',
+      intro:
+        'Real client cars — from search and inspection to delivery and registration in Ukraine.',
+      cases: [
+        {
+          title: 'Honda CR-V',
+          origin: 'usa' as const,
+          year: '2015',
+          engine: '2.4 petrol',
+          transmission: 'Automatic',
+          images: galleryImages(media.cases.honda),
+        },
+        {
+          title: 'Audi Q5',
+          origin: 'usa' as const,
+          year: '2019',
+          engine: '2.0 petrol',
+          mileage: '80,000 km',
+          images: galleryImages(media.cases.audi),
+        },
+        {
+          title: 'Kia Carnival',
+          origin: 'korea' as const,
+          year: '2017',
+          engine: '2.2 diesel',
+          mileage: '150,000 km',
+          images: galleryImages(media.cases.kia),
+        },
+        {
+          title: 'Renault Master',
+          origin: 'europe' as const,
+          year: '2016',
+          engine: '2.2 diesel',
+          mileage: '180,000 km',
+          images: galleryImages(media.cases.renault),
+        },
+      ],
+    },
+    {
+      id: idAt(5),
       blockType: 'comparison-block' as const,
       blockName: 'comparison',
       eyebrow: 'Comparison',
@@ -685,14 +825,14 @@ function buildHomeLayoutEn(
       },
     },
     {
-      id: idAt(5),
+      id: idAt(6),
       blockType: 'price-list-block' as const,
       blockName: 'prices',
       addonsHeading: 'Additional',
       fromPrefix: 'From',
     },
     {
-      id: idAt(6),
+      id: idAt(7),
       blockType: 'inspection-checklist-block' as const,
       blockName: 'inspection',
       title: 'What an inspection covers',
@@ -711,7 +851,7 @@ function buildHomeLayoutEn(
       ],
     },
     {
-      id: idAt(7),
+      id: idAt(8),
       blockType: 'turnkey-route-block' as const,
       blockName: 'route',
       title: 'How turnkey works',
@@ -742,7 +882,7 @@ function buildHomeLayoutEn(
       ],
     },
     {
-      id: idAt(8),
+      id: idAt(9),
       blockType: 'ukraine-coverage-block' as const,
       blockName: 'coverage',
       eyebrow: 'Coverage',
@@ -766,7 +906,7 @@ function buildHomeLayoutEn(
       cta: customLink('Leave a request', '#callback'),
     },
     {
-      id: idAt(9),
+      id: idAt(10),
       blockType: 'testimonials-block' as const,
       blockName: 'testimonials',
       eyebrow: 'Client reviews',
@@ -825,7 +965,7 @@ function buildHomeLayoutEn(
       ],
     },
     {
-      id: idAt(10),
+      id: idAt(11),
       blockType: 'service-faq-block' as const,
       blockName: 'faq',
       title: 'FAQ',
@@ -848,7 +988,7 @@ function buildHomeLayoutEn(
       contactText: 'Call us or leave a request below — we reply during business hours.',
     },
     {
-      id: idAt(11),
+      id: idAt(12),
       blockType: 'booking-form-block' as const,
       blockName: 'callback',
       variant: 'callback' as const,

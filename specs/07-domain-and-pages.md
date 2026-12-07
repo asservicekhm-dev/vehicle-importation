@@ -55,6 +55,7 @@ Former service landings (`/services/perevirka`, `/services/pid-kliuch`, `/servic
 | Anchor | Section |
 | --- | --- |
 | `#about` | `about-intro-block` |
+| `#cases` | Success cases carousel |
 | `#route` | Turnkey route (“how we work”) |
 | `#prices` | Price list |
 | `#contacts` | Contacts band (footer `id="contacts"` + coverage) |
@@ -68,7 +69,7 @@ Locales: Ukrainian (`ua`) unprefixed by default; English (`en`) under `/en/…`.
 
 | Page | Mechanism | Primary blocks / collections |
 | --- | --- | --- |
-| Home | `Pages` viewType `home` | auto-hero, early booking-form (pitch), about-intro, why-choose-us, comparison, price-list, inspection-checklist, turnkey-route, ukraine-coverage, testimonials, faq, booking-form (callback); About + Contacts live here as sections |
+| Home | `Pages` viewType `home` | auto-hero, early booking-form (pitch), about-intro, why-choose-us, success-cases, comparison, price-list, inspection-checklist, turnkey-route, ukraine-coverage, testimonials, faq, booking-form (callback); About + Contacts live here as sections |
 | Blog | viewType `blog` + collection | Existing Blog views |
 | Legal | viewType `information` | Rich text / article blocks |
 
@@ -100,6 +101,7 @@ auto-hero-block              # origins USA / Europe / Korea switcher
 booking-form-block           # early pitch (selling copy) — same Form as bottom
 about-intro-block
 why-choose-us-block          # trust reasons
+success-cases-block          # imported vehicle cases + galleries
 comparison-block             # without partner vs with Autosearch
 price-list-block             # reads the price-list global
 inspection-checklist-block   # contents of pre-purchase inspection

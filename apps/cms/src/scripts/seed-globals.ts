@@ -112,8 +112,15 @@ async function main(): Promise<void> {
       {
         link: {
           type: 'custom',
-          label: 'Як ми працюємо',
+          label: 'Наша робота',
           // Home-rooted hashes so chrome works from /blog and other pages.
+          url: '/#cases',
+        },
+      },
+      {
+        link: {
+          type: 'custom',
+          label: 'Як ми працюємо',
           url: '/#route',
         },
       },
@@ -157,18 +164,22 @@ async function main(): Promise<void> {
     navItems: [
       {
         id: navIds[0],
-        link: { type: 'custom', label: 'How we work', url: '/#route' },
+        link: { type: 'custom', label: 'Our work', url: '/#cases' },
       },
       {
         id: navIds[1],
-        link: { type: 'custom', label: 'Pricing', url: '/#prices' },
+        link: { type: 'custom', label: 'How we work', url: '/#route' },
       },
       {
         id: navIds[2],
-        link: { type: 'custom', label: 'Blog', url: '/blog' },
+        link: { type: 'custom', label: 'Pricing', url: '/#prices' },
       },
       {
         id: navIds[3],
+        link: { type: 'custom', label: 'Blog', url: '/blog' },
+      },
+      {
+        id: navIds[4],
         link: { type: 'custom', label: 'Contacts', url: '/#contacts' },
       },
     ],

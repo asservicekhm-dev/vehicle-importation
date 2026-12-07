@@ -240,6 +240,7 @@ export interface Page {
         | BookingFormBlockFields
         | AboutIntroBlockFields
         | WhyChooseUsBlockFields
+        | SuccessCasesBlockFields
         | ComparisonBlockFields
         | UkraineCoverageBlockFields
         | CarBrandsBlockFields
@@ -634,6 +635,56 @@ export interface WhyChooseUsBlockFields {
   id?: string | null;
   blockName?: string | null;
   blockType: 'why-choose-us-block';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "SuccessCasesBlockFields".
+ */
+export interface SuccessCasesBlockFields {
+  /**
+   * Small uppercase label, e.g. "Наша робота".
+   */
+  eyebrow?: string | null;
+  /**
+   * Main heading line. E.g. "Авто під ключ,".
+   */
+  title: string;
+  /**
+   * Accent fragment after the title. E.g. "які ми вже привезли".
+   */
+  titleAccent?: string | null;
+  intro?: string | null;
+  cases?:
+    | {
+        /**
+         * E.g. "BMW X5" / "Renault Master".
+         */
+        title: string;
+        origin: 'usa' | 'europe' | 'korea';
+        year?: string | null;
+        /**
+         * E.g. "2.2 дизель" / "2.4 petrol".
+         */
+        engine?: string | null;
+        transmission?: string | null;
+        /**
+         * E.g. "180 000 км".
+         */
+        mileage?: string | null;
+        /**
+         * Optional. E.g. "32 дні". Hidden when empty.
+         */
+        duration?: string | null;
+        images: {
+          image: string | Media;
+          id?: string | null;
+        }[];
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'success-cases-block';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1159,6 +1210,7 @@ export interface PagesSelect<T extends boolean = true> {
         'booking-form-block'?: T | BookingFormBlockFieldsSelect<T>;
         'about-intro-block'?: T | AboutIntroBlockFieldsSelect<T>;
         'why-choose-us-block'?: T | WhyChooseUsBlockFieldsSelect<T>;
+        'success-cases-block'?: T | SuccessCasesBlockFieldsSelect<T>;
         'comparison-block'?: T | ComparisonBlockFieldsSelect<T>;
         'ukraine-coverage-block'?: T | UkraineCoverageBlockFieldsSelect<T>;
         'car-brands-block'?: T | CarBrandsBlockFieldsSelect<T>;
@@ -1389,6 +1441,36 @@ export interface WhyChooseUsBlockFieldsSelect<T extends boolean = true> {
         iconKey?: T;
         title?: T;
         body?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "SuccessCasesBlockFields_select".
+ */
+export interface SuccessCasesBlockFieldsSelect<T extends boolean = true> {
+  eyebrow?: T;
+  title?: T;
+  titleAccent?: T;
+  intro?: T;
+  cases?:
+    | T
+    | {
+        title?: T;
+        origin?: T;
+        year?: T;
+        engine?: T;
+        transmission?: T;
+        mileage?: T;
+        duration?: T;
+        images?:
+          | T
+          | {
+              image?: T;
+              id?: T;
+            };
         id?: T;
       };
   id?: T;

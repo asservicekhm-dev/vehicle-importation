@@ -6,6 +6,7 @@ import { ComparisonBlock } from './home/ComparisonBlock';
 import { InspectionChecklistBlock } from './home/InspectionChecklistBlock';
 import { PriceListBlock } from './home/PriceListBlock';
 import { ServiceFaqBlock } from './home/ServiceFaqBlock';
+import { SuccessCasesBlock } from './home/SuccessCasesBlock';
 import { TestimonialsBlock } from './home/TestimonialsBlock';
 import { TurnkeyRouteBlock } from './home/TurnkeyRouteBlock';
 import { UkraineCoverageBlock } from './home/UkraineCoverageBlock';
@@ -27,6 +28,7 @@ export const pageBlocks: Block[] = [
   BookingFormBlock,
   AboutIntroBlock,
   WhyChooseUsBlock,
+  SuccessCasesBlock,
   ComparisonBlock,
   UkraineCoverageBlock,
   CarBrandsBlock,

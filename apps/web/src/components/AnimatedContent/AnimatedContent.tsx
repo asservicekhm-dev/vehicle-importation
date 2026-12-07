@@ -39,6 +39,11 @@ export type AnimatedContentProps = Omit<HTMLAttributes<HTMLDivElement>, 'childre
   scale?: number;
   /** Stagger between direct children, in seconds. */
   stagger?: number;
+  /**
+   * Skip the entrance and render already played. Used for hash deep-links
+   * (`/#section`) so HashScroll alignment does not fight the slide-up.
+   */
+  eager?: boolean;
   className?: string;
   style?: CSSProperties;
 };
@@ -115,17 +120,23 @@ export function AnimatedContent({
   duration = 0.85,
   scale: _scale = 1,
   stagger = 0,
+  eager = false,
   className = '',
   style,
   ...props
 }: AnimatedContentProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const [play, setPlay] = useState(false);
+  const [play, setPlay] = useState(eager);
   const staggered = stagger > 0;
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return undefined;
+
+    if (eager) {
+      setPlay(true);
+      return undefined;
+    }
 
     const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
     if (reduce || typeof IntersectionObserver === 'undefined') {
@@ -182,7 +193,7 @@ export function AnimatedContent({
       cancelled = true;
       stop();
     };
-  }, [distance, staggered]);
+  }, [distance, staggered, eager]);
 
   useEffect(() => {
     if (!staggered || !ref.current) return;
@@ -205,6 +216,7 @@ export function AnimatedContent({
         styles.root,
         staggered ? styles.stagger : styles.single,
         play && styles.play,
+        eager && styles.eager,
         className,
       )}
       style={{ ...cssVars, ...style }}

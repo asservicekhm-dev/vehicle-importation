@@ -30,6 +30,12 @@
       transform var(--ac-duration) cubic-bezier(0.22, 1, 0.36, 1);
   }
 
+  /* Hash deep-link: already in view — show final state with no transition. */
+  :global(html[data-ac]) .single.play.eager,
+  :global(html[data-ac]) .stagger.play.eager > * {
+    transition: none;
+  }
+
   :global(html[data-ac]) .stagger:not(.play) > * {
     opacity: 0;
     transform: translate3d(0, var(--ac-y), 0);

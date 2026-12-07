@@ -13,9 +13,12 @@ type Props = BookingFormBlockFields;
 const loadBookingForm = () =>
   import('./BookingForm').then((m) => m.BookingForm);
 
+function sectionIdFrom(props: Props) {
+  const variant = props.variant === 'pitch' ? 'pitch' : 'callback';
+  return (props.blockName || props.id || (variant === 'pitch' ? 'pitch' : 'callback')).toString();
+}
+
 function BookingFormShell({
-  id,
-  blockName,
   variant: variantProp,
   eyebrow,
   note,
@@ -29,12 +32,10 @@ function BookingFormShell({
   const accent = titleAccent?.trim();
   const body = description?.trim();
   const aside = note?.trim();
-  const sectionId = (blockName || id || (isPitch ? 'pitch' : 'callback')).toString();
 
   return (
     <section
       className={clsx(styles.section, isPitch ? styles.sectionPitch : styles.sectionCallback)}
-      id={sectionId}
       data-variant={variant}
       data-ac-shell
       aria-busy
@@ -61,8 +62,12 @@ function BookingFormShell({
 }
 
 export function BookingFormDeferred(props: Props) {
+  const sectionId = sectionIdFrom(props);
+
   return (
     <LazyMount
+      id={sectionId}
+      className={styles.anchor}
       load={loadBookingForm}
       props={props}
       shell={<BookingFormShell {...props} />}

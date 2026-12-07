@@ -1,6 +1,10 @@
+/* Stable hash target on LazyMount wrapper — survives shell → real swap. */
+.anchor {
+  scroll-margin-top: var(--header-offset);
+}
+
 .section {
   padding-block: var(--space-12) var(--space-16);
-  scroll-margin-top: var(--header-offset);
 }
 
 .sectionPitch {

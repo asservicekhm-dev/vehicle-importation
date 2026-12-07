@@ -63,6 +63,35 @@
     "prev": "Previous review",
     "next": "Next review"
   },
+  "SuccessCases": {
+    "prev": "Previous cars",
+    "next": "Next cars",
+    "prevPhoto": "Previous photo",
+    "nextPhoto": "Next photo",
+    "goToPhoto": "Go to photo {n}",
+    "photoIndicators": "Gallery photos",
+    "openPhoto": "Open photo {n}: {title}",
+    "zoomPhoto": "Zoom photo: {title}",
+    "lightboxTitle": "Gallery: {title}",
+    "photoOf": "{n} of {total}",
+    "zoomHint": "Double-click or scroll to zoom into an area",
+    "closeLightbox": "Close",
+    "delivered": "Delivered to client",
+    "viewPhotos": "View photos",
+    "specYear": "Year",
+    "specEngine": "Engine",
+    "specMileage": "Mileage",
+    "specTransmission": "Transmission",
+    "ctaTitle": "The next car could be yours.",
+    "ctaBody": "Tell us what you’re looking for — we’ll help with search and delivery to Ukraine.",
+    "ctaButton": "Find a car →",
+    "origin": {
+      "usa": "USA → Ukraine",
+      "europe": "Europe → Ukraine",
+      "korea": "Korea → Ukraine"
+    }
+  },
+
   "UkraineCoverage": {
     "route": "Route",
     "mapTitle": "Office on the map"

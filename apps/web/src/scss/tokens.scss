@@ -12,8 +12,10 @@
   --_p-sky-400: #54a9e3;
   --_p-sky-300: #7fbeea;
   --_p-sky-200: #8ec5ee;
+  --_p-night-950: #0c1220;
   --_p-night-900: #0b1122;
   --_p-night-800: #121a2f;
+  --_p-night-780: #151e2e;
   --_p-night-700: #1a2442;
   --_p-night-600: #25304d;
   --_p-night-500: #56627f;
@@ -96,6 +98,18 @@
   --color-footer-social-border: rgb(255 255 255 / 20%);
   --color-footer-social-hover-from: var(--_p-blue-800);
   --color-footer-social-hover-to: var(--_p-sky-400);
+  /* Success cases — light paper band */
+  --color-cases-band: var(--_p-night-100);
+  --color-cases-card: var(--_p-white);
+  --color-cases-card-border: rgb(14 19 30 / 10%);
+  --color-cases-card-border-hover: color-mix(in srgb, var(--_p-sky-600) 45%, transparent);
+  --color-cases-glow: rgb(43 102 168 / 12%);
+  --color-cases-text: var(--_p-ink-900);
+  --color-cases-muted: var(--_p-gray-700);
+  /* On-photo chrome: opaque enough without backdrop-filter (avoids hover flicker) */
+  --color-cases-media-scrim: rgb(12 18 32 / 72%);
+  --color-cases-media-fg: var(--_p-white);
+  --color-cases-status-fg: var(--_p-white);
 }
 
 :root[data-theme='dark'] {
@@ -130,4 +144,14 @@
   --color-footer-social-border: rgb(255 255 255 / 20%);
   --color-footer-social-hover-from: var(--_p-blue-800);
   --color-footer-social-hover-to: var(--_p-sky-400);
+  --color-cases-band: var(--_p-night-950);
+  --color-cases-card: var(--_p-night-780);
+  --color-cases-card-border: rgb(255 255 255 / 8%);
+  --color-cases-card-border-hover: color-mix(in srgb, var(--_p-sky-400) 55%, transparent);
+  --color-cases-glow: rgb(45 100 190 / 14%);
+  --color-cases-text: var(--_p-white);
+  --color-cases-muted: rgb(255 255 255 / 62%);
+  --color-cases-media-scrim: rgb(12 18 32 / 72%);
+  --color-cases-media-fg: var(--_p-white);
+  --color-cases-status-fg: var(--_p-white);
 }
